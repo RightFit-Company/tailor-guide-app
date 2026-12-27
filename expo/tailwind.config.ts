@@ -24,6 +24,20 @@ export default {
         destructive: { DEFAULT: semantic("destructive"), foreground: semantic("destructive-foreground") },
         border: semantic("border"),
         input: semantic("input"),
+        // Fixed brand fills (verdict colours); text on them is ink or white in both appearances.
+        ink: "#1A1714",
+        paper: "#FFF6EC",
+        brand: "#FF5A3C",
+        azure: "#2D46FF",
+        sun: "#FFC53D",
+        mint: "#21C9A8",
+      },
+      fontFamily: {
+        display: ["Fredoka_700Bold"],
+        "display-semi": ["Fredoka_600SemiBold"],
+        body: ["Poppins_400Regular"],
+        "body-medium": ["Poppins_500Medium"],
+        "body-semi": ["Poppins_600SemiBold"],
       },
       // Spacing steps (Space and rhythm): gap-item, px-margin, mt-group, pt-pause, …; mirrored as `space` in lib/theme.ts.
       spacing: { inline: "4px", stack: "8px", item: "12px", inset: "16px", margin: "20px", group: "32px", pause: "48px", hero: "96px" },

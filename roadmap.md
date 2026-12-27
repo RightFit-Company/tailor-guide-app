@@ -9,3 +9,10 @@
 - [x] Optimise the fit checker, navigation, popup, and wardrobe for mobile screens.
 - [x] Verify the updated mobile layouts have no overflow or clipped controls.
 - [x] Keep every newly scanned wardrobe item upright in its saved cut-out.
+
+## Phone app (iOS and Android)
+- [x] Phone app with measurements, Check a size and Find my size (works without an account).
+- [ ] Sign-in on the phone with the same RightFit accounts, and measurements syncing to the account.
+- [ ] My Wardrobe on the phone: scan with the camera, add without a photo, type filter, 5-a-day limit.
+- [ ] AI try-on and Surprise me on the phone.
+- [ ] Profile on the phone: avatar, profile picture, delete account.
