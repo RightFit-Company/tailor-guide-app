@@ -16,23 +16,24 @@ export type Database = {
     Tables: {
       body_profiles: {
         Row: {
-          avatar: Json
-          body: Json
-          profile: Json
+          avatar: NonNullable<Json>
+          body: NonNullable<Json>
+          profile: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          avatar?: Json
-          body?: Json
-          profile?: Json
+          avatar?: NonNullable<Json>
+          body?: NonNullable<Json>
+          profile?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
         Update: {
-          avatar?: Json
-          body?: Json
-          profile?: Json
+          avatar?: NonNullable<Json>
+          body?: NonNullable<Json>
+          profile?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -48,6 +49,7 @@ export type Database = {
           kind: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
