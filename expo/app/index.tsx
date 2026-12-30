@@ -91,7 +91,7 @@ export default function CheckScreen() {
                   </Text>
                 )}
               </View>
-              <SymbolView {...symbolProps("chevron.right")} size={20} tintColor={fit.bodyReady ? c.foreground : "#1A1714"} />
+              <SymbolView {...symbolProps("chevron.right")} size={20} tintColor={fit.bodyReady ? c.foreground : "#111214"} />
             </View>
           </Block>
         </Pressable>
@@ -130,7 +130,7 @@ export default function CheckScreen() {
             accessibilityLabel={`Brand, ${fit.brand.name}. Choose a brand`}
             onPress={() => router.push("/brand")}
             style={{ borderRadius: radius.control }}
-            className="min-h-[52px] flex-row items-center justify-between border-2 border-foreground bg-card px-inset active:opacity-70"
+            className="min-h-[52px] flex-row items-center justify-between border border-border bg-card px-inset active:opacity-70"
           >
             <Text className="flex-1 font-display text-[17px] leading-[22px]">{fit.brand.name}</Text>
             <Text variant="caption" className="mr-stack">
@@ -216,10 +216,10 @@ export default function CheckScreen() {
                         openVerdict(o.size.label);
                       }}
                       style={{ borderRadius: radius.control }}
-                      className="min-h-[64px] min-w-[88px] justify-center border-2 border-foreground bg-card px-item py-stack active:opacity-70"
+                      className="min-h-[64px] min-w-[88px] justify-center border border-border bg-card px-item py-stack active:opacity-70"
                     >
                       <Text className="font-display text-[15px] leading-[20px]">{o.size.label}</Text>
-                      <View className={cn("mt-inline self-start rounded-full border-2 border-foreground px-stack", style.bg)}>
+                      <View className={cn("mt-inline self-start rounded-full border border-border px-stack", style.bg)}>
                         <Text className={cn("font-body-semi text-[13px] leading-[18px]", style.text)}>
                           {VERDICT_META[o.result.verdict].label}
                         </Text>

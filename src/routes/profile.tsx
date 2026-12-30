@@ -44,8 +44,8 @@ function toField(raw: unknown): Field {
   return { value: "", unit: "cm" };
 }
 
-const card = "rounded-2xl border-2 border-ink bg-card p-4 shadow-[var(--shadow-hard)] sm:p-6";
-const chip = "min-h-10 rounded-full border-2 border-ink px-4 py-2 font-display font-semibold capitalize shadow-[2px_2px_0_0_var(--ink)]";
+const card = "rounded-2xl border border-line bg-card p-4 shadow-soft sm:p-6";
+const chip = "min-h-10 rounded-full border border-line px-4 py-2 font-display font-semibold capitalize shadow-soft-xs";
 
 function Choice<T extends string>({ label, options, value, onChange, optional }: { label: string; options: readonly T[]; value: T | null; onChange: (v: T | null) => void; optional?: boolean }) {
   return (
@@ -93,7 +93,7 @@ function ProfilePage() {
       <div className="grid min-h-screen place-items-center bg-paper p-4 text-ink">
         <div className={`${card} max-w-sm text-center`}>
           <p className="font-display text-2xl font-bold">Sign in to see your profile</p>
-          <Link to="/wardrobe" className="mt-4 inline-block rounded-full border-2 border-ink bg-ink px-5 py-2.5 font-display font-semibold text-primary-foreground">Sign in</Link>
+          <Link to="/wardrobe" className="mt-4 inline-block rounded-full border border-line bg-ink px-5 py-2.5 font-display font-semibold text-primary-foreground">Sign in</Link>
         </div>
       </div>
     );
@@ -151,14 +151,14 @@ function ProfilePage() {
       <div className="mx-auto max-w-3xl space-y-5">
         <div className="flex items-center justify-between gap-2">
           <Link to="/" className="font-display text-xl font-bold">← RightFit</Link>
-          <Link to="/wardrobe" className="rounded-xl border-2 border-ink bg-sun px-3 py-2 font-display text-sm font-semibold shadow-hard-xs">My Wardrobe</Link>
+          <Link to="/wardrobe" className="rounded-xl border border-line bg-sun px-3 py-2 font-display text-sm font-semibold shadow-soft-xs">My Wardrobe</Link>
         </div>
 
         <section className={card}>
           <div className="flex items-center gap-4">
-            <button type="button" onClick={() => fileRef.current?.click()} aria-label="Change profile picture" className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-ink bg-mint font-display text-3xl font-bold sm:size-24">
+            <button type="button" onClick={() => fileRef.current?.click()} aria-label="Change profile picture" className="relative grid size-20 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-mint font-display text-3xl font-bold sm:size-24">
               {photoUrl ? <img src={photoUrl} alt="Your profile" className="h-full w-full object-cover" /> : initial}
-              <span className="absolute bottom-0 right-0 grid size-7 place-items-center rounded-full border-2 border-ink bg-card"><Camera className="size-4" aria-hidden="true" /></span>
+              <span className="absolute bottom-0 right-0 grid size-7 place-items-center rounded-full border border-line bg-card"><Camera className="size-4" aria-hidden="true" /></span>
             </button>
             <div className="min-w-0">
               <h1 className="font-display text-2xl font-bold">My profile</h1>
@@ -186,9 +186,9 @@ function ProfilePage() {
             <div key={key} className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
               <label className="min-w-0">
                 <span className="mb-1 block text-xs font-bold uppercase text-muted-foreground">{label}</span>
-                <input type="number" inputMode="decimal" min={0} value={body[key].value} onChange={(e) => setBody((b) => ({ ...b, [key]: { ...b[key], value: e.target.value } }))} className="w-full rounded-xl border-2 border-ink bg-background px-4 py-2.5" />
+                <input type="number" inputMode="decimal" min={0} value={body[key].value} onChange={(e) => setBody((b) => ({ ...b, [key]: { ...b[key], value: e.target.value } }))} className="w-full rounded-xl border border-line bg-background px-4 py-2.5" />
               </label>
-              <div className="flex rounded-xl border-2 border-ink p-0.5" role="group" aria-label={`${label} unit`}>
+              <div className="flex rounded-xl border border-line p-0.5" role="group" aria-label={`${label} unit`}>
                 {(["cm", "in"] as const).map((u) => (
                   <button key={u} type="button" aria-pressed={body[key].unit === u} onClick={() => setBody((b) => ({ ...b, [key]: { ...b[key], unit: u } }))} className={`min-h-10 rounded-lg px-3 font-display text-sm font-semibold ${body[key].unit === u ? "bg-ink text-primary-foreground" : ""}`}>{u}</button>
                 ))}
@@ -197,19 +197,19 @@ function ProfilePage() {
           ))}
         </section>
 
-        <Button type="button" disabled={saving} onClick={() => void save()} className="h-auto min-h-12 w-full rounded-full border-2 border-ink bg-brand font-display text-base font-semibold text-primary-foreground shadow-[3px_3px_0_0_var(--ink)]">{saving ? "Saving…" : "Save profile"}</Button>
+        <Button type="button" disabled={saving} onClick={() => void save()} className="h-auto min-h-12 w-full rounded-full border border-line bg-brand font-display text-base font-semibold text-primary-foreground shadow-soft-sm">{saving ? "Saving…" : "Save profile"}</Button>
 
         <section className={`${card} space-y-3`}>
-          <Button type="button" variant="outline" onClick={async () => { await supabase.auth.signOut(); void navigate({ to: "/" }); }} className="h-auto min-h-11 w-full rounded-full border-2 border-ink bg-card font-display font-semibold"><LogOut aria-hidden="true" />Sign out</Button>
+          <Button type="button" variant="outline" onClick={async () => { await supabase.auth.signOut(); void navigate({ to: "/" }); }} className="h-auto min-h-11 w-full rounded-full border border-line bg-card font-display font-semibold"><LogOut aria-hidden="true" />Sign out</Button>
           {!confirmDelete ? (
-            <Button type="button" variant="outline" onClick={() => setConfirmDelete(true)} className="h-auto min-h-11 w-full rounded-full border-2 border-ink bg-card font-display font-semibold text-destructive"><Trash2 aria-hidden="true" />Delete my account</Button>
+            <Button type="button" variant="outline" onClick={() => setConfirmDelete(true)} className="h-auto min-h-11 w-full rounded-full border border-line bg-card font-display font-semibold text-destructive"><Trash2 aria-hidden="true" />Delete my account</Button>
           ) : (
-            <div className="rounded-xl border-2 border-ink bg-sun p-3">
+            <div className="rounded-xl border border-line bg-sun p-3">
               <p className="font-display font-bold">Delete your account for good?</p>
               <p className="text-sm">Your wardrobe, photos, avatar and measurements will be removed. This can't be undone.</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <Button type="button" variant="outline" onClick={() => setConfirmDelete(false)} className="h-auto min-h-11 rounded-full border-2 border-ink bg-card font-semibold">Keep it</Button>
-                <Button type="button" disabled={deleting} onClick={() => void deleteAccount()} className="h-auto min-h-11 rounded-full border-2 border-ink bg-destructive font-semibold text-destructive-foreground">{deleting ? "Deleting…" : "Yes, delete"}</Button>
+                <Button type="button" variant="outline" onClick={() => setConfirmDelete(false)} className="h-auto min-h-11 rounded-full border border-line bg-card font-semibold">Keep it</Button>
+                <Button type="button" disabled={deleting} onClick={() => void deleteAccount()} className="h-auto min-h-11 rounded-full border border-line bg-destructive font-semibold text-destructive-foreground">{deleting ? "Deleting…" : "Yes, delete"}</Button>
               </div>
             </div>
           )}

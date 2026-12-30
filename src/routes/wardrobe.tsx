@@ -29,12 +29,12 @@ export const Route = createFileRoute("/wardrobe")({
 import { KINDS, SLOTS, slotOf, toggleItem, type Kind, type Slot } from "@/lib/outfit-rules";
 type Item = { id: string; kind: Kind; description: string; color: string; image_path: string; url: string };
 const STYLES = [
-  { value: "casual", label: "Casual", emoji: "👕" },
-  { value: "smart casual", label: "Smart casual", emoji: "🧥" },
-  { value: "formal", label: "Formal", emoji: "👔" },
-  { value: "sporty", label: "Sporty", emoji: "🏃" },
-  { value: "party", label: "Party", emoji: "🎉" },
-  { value: "cosy", label: "Cosy", emoji: "☕" },
+  { value: "casual", label: "Casual" },
+  { value: "smart casual", label: "Smart casual" },
+  { value: "formal", label: "Formal" },
+  { value: "sporty", label: "Sporty" },
+  { value: "party", label: "Party" },
+  { value: "cosy", label: "Cosy" },
 ] as const;
 
 /** Rough body size in cm from the saved measurements, for the AI photo only. */
@@ -75,8 +75,8 @@ async function shrink(file: File): Promise<Blob> {
   return new Promise((resolve, reject) => c.toBlob((blob) => blob ? resolve(blob) : reject(new Error("This photo could not be prepared")), "image/jpeg", 0.88));
 }
 
-const card = "rounded-2xl border-2 border-ink bg-card shadow-[var(--shadow-hard)]";
-const btn = "min-h-11 rounded-full border-2 border-ink px-4 py-2.5 font-display font-semibold shadow-[3px_3px_0_0_var(--ink)] transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-50 sm:px-5";
+const card = "rounded-2xl border border-line bg-card shadow-soft";
+const btn = "min-h-11 rounded-full border border-line px-4 py-2.5 font-display font-semibold shadow-soft-sm transition-transform disabled:opacity-50 sm:px-5";
 
 function AuthCard() {
   const [mode, setMode] = useState<"in" | "up">("in");
@@ -111,8 +111,8 @@ function AuthCard() {
         Continue with Google
       </Button>
       <form onSubmit={submit} className="mt-4 space-y-3">
-        <input className="w-full rounded-xl border-2 border-ink bg-background px-4 py-2.5" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <input className="w-full rounded-xl border-2 border-ink bg-background px-4 py-2.5" type="password" required minLength={6} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <input className="w-full rounded-xl border border-line bg-background px-4 py-2.5" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <input className="w-full rounded-xl border border-line bg-background px-4 py-2.5" type="password" required minLength={6} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
         <Button disabled={busy} className={`${btn} h-auto w-full bg-brand text-primary-foreground`}>
           {busy ? "One sec…" : mode === "in" ? "Sign in" : "Sign up"}
         </Button>
@@ -405,16 +405,16 @@ function WardrobePage() {
                 <p className="text-sm text-muted-foreground">Describe the item and the AI will draw it, then save it to your catalog like a scanned item.</p>
                 <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Item type">
                   {KINDS.map((k) => (
-                    <Button key={k} type="button" variant="outline" aria-pressed={manualKind === k} onClick={() => setManualKind(k)} className={`h-auto min-h-10 shrink-0 rounded-full border-2 border-ink px-4 py-2 font-display font-semibold capitalize shadow-[2px_2px_0_0_var(--ink)] ${manualKind === k ? "bg-sun text-ink" : "bg-card"}`}>
+                    <Button key={k} type="button" variant="outline" aria-pressed={manualKind === k} onClick={() => setManualKind(k)} className={`h-auto min-h-10 shrink-0 rounded-full border border-line px-4 py-2 font-display font-semibold capitalize shadow-soft-xs ${manualKind === k ? "bg-sun text-ink" : "bg-card"}`}>
                       {k}
                     </Button>
                   ))}
                 </div>
                 <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-                  <input value={manualDesc} onChange={(e) => setManualDesc(e.target.value)} maxLength={120} placeholder='Describe it, e.g. "navy hoodie" or "black skinny jeans"' aria-label="Describe the item" className="w-full rounded-xl border-2 border-ink bg-background px-4 py-2.5" />
+                  <input value={manualDesc} onChange={(e) => setManualDesc(e.target.value)} maxLength={120} placeholder='Describe it, e.g. "navy hoodie" or "black skinny jeans"' aria-label="Describe the item" className="w-full rounded-xl border border-line bg-background px-4 py-2.5" />
                   <label className="flex items-center gap-2 text-sm font-bold">
                     Colour
-                    <input type="color" value={manualColor} onChange={(e) => setManualColor(e.target.value)} aria-label="Item colour" className="h-11 w-14 cursor-pointer rounded-lg border-2 border-ink bg-background p-1" />
+                    <input type="color" value={manualColor} onChange={(e) => setManualColor(e.target.value)} aria-label="Item colour" className="h-11 w-14 cursor-pointer rounded-lg border border-line bg-background p-1" />
                   </label>
                 </div>
                 <Button type="button" disabled={!!stage || manualDesc.trim().length < 3} onClick={() => void addManual()} className={`${btn} h-auto w-full bg-blue text-primary-foreground sm:w-auto`}>
@@ -432,19 +432,19 @@ function WardrobePage() {
                   <h2 id="catalog-heading" className="font-display text-2xl font-bold">Your clothes</h2>
                   <p className="text-sm text-muted-foreground">Tap clothes to build an outfit — a coat or blazer can go over your top.</p>
                 </div>
-                {chosen.length > 0 && <span className="rounded-full border-2 border-ink bg-mint px-3 py-1 text-xs font-bold">{chosen.length} selected</span>}
+                {chosen.length > 0 && <span className="rounded-full border border-line bg-mint px-3 py-1 text-xs font-bold">{chosen.length} selected</span>}
               </div>
               {items.length === 0 ? (
-                <div className="flex min-h-56 flex-col items-center justify-center border-2 border-dashed border-ink/30 p-6 text-center text-muted-foreground">
+                <div className="flex min-h-56 flex-col items-center justify-center border border-dashed border-line p-6 text-center text-muted-foreground">
                   <ImagePlus className="mb-3 h-9 w-9" aria-hidden="true" />
                   Your catalog is empty — scan your first item to add it.
                 </div>
               ) : (
                 <>
-                  <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search your clothes…" aria-label="Search your clothes" className="mb-3 w-full rounded-xl border-2 border-ink bg-background px-4 py-2.5" />
+                  <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search your clothes…" aria-label="Search your clothes" className="mb-3 w-full rounded-xl border border-line bg-background px-4 py-2.5" />
                   <div className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter by type">
                     {(["all", ...KINDS.filter((k) => items.some((i) => i.kind === k))] as const).map((k) => (
-                      <Button key={k} type="button" variant="outline" aria-pressed={kindFilter === k} onClick={() => setKindFilter(k)} className={`h-auto min-h-10 shrink-0 rounded-full border-2 border-ink px-4 py-2 font-display font-semibold capitalize shadow-[2px_2px_0_0_var(--ink)] ${kindFilter === k ? "bg-sun text-ink" : "bg-card"}`}>
+                      <Button key={k} type="button" variant="outline" aria-pressed={kindFilter === k} onClick={() => setKindFilter(k)} className={`h-auto min-h-10 shrink-0 rounded-full border border-line px-4 py-2 font-display font-semibold capitalize shadow-soft-xs ${kindFilter === k ? "bg-sun text-ink" : "bg-card"}`}>
                         {k === "all" ? "All" : k} <span className="text-xs opacity-60">{k === "all" ? items.length : items.filter((i) => i.kind === k).length}</span>
                       </Button>
                     ))}
@@ -456,12 +456,12 @@ function WardrobePage() {
 
             {items.length > 0 && (
               <section className={`${card} mt-6 bg-mint p-4 sm:p-5`} aria-labelledby="surprise-heading">
-                <h2 id="surprise-heading" className="font-display text-2xl font-bold">✨ Surprise me</h2>
+                <h2 id="surprise-heading" className="font-display text-2xl font-bold">Surprise me</h2>
                 <p className="text-sm text-ink/80">Pick a vibe and the AI will put an outfit together from your wardrobe, then make a photo of it.</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Outfit style">
                   {STYLES.map((s) => (
                     <Button key={s.value} type="button" variant="outline" onClick={() => setStyle(s.value)} aria-pressed={style === s.value} className={`${btn} h-auto min-h-11 px-3 py-2 ${style === s.value ? "bg-ink text-background" : "bg-card"}`}>
-                      <span aria-hidden="true">{s.emoji}</span>{s.label}
+                      {s.label}
                     </Button>
                   ))}
                 </div>
@@ -482,8 +482,8 @@ function WardrobePage() {
                 </div>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {outfit.map((item, index) => (
-                    <div key={SLOTS[index]!.slot} className="grid min-h-24 grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-3 rounded-xl border-2 border-ink bg-background p-3 sm:grid-cols-[5rem_minmax(0,1fr)]">
-                      {item ? <img src={item.url} alt={item.description} className="h-18 w-18 object-contain sm:h-20 sm:w-20" /> : <div className="flex h-18 w-18 items-center justify-center border-2 border-dashed border-ink/30 text-2xl sm:h-20 sm:w-20">{SLOTS[index]!.emoji}</div>}
+                    <div key={SLOTS[index]!.slot} className="grid min-h-24 grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-3 rounded-xl border border-line bg-background p-3 sm:grid-cols-[5rem_minmax(0,1fr)]">
+                      {item ? <img src={item.url} alt={item.description} className="h-18 w-18 object-contain sm:h-20 sm:w-20" /> : <div className="flex h-18 w-18 items-center justify-center rounded-lg border border-dashed border-line text-xs text-muted-foreground sm:h-20 sm:w-20">Empty</div>}
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-bold uppercase text-muted-foreground">{SLOTS[index]!.label}</p>
                          <p className="truncate font-display text-lg font-bold capitalize">{item?.description ?? "Pick from your catalog"}</p>
@@ -492,18 +492,18 @@ function WardrobePage() {
                     </div>
                   ))}
                 </div>
-                 <div className="mt-5 grid gap-3 border-t-2 border-ink pt-5">
+                 <div className="mt-5 grid gap-3 border-t-2 border-line pt-5">
                   <p className="text-sm text-muted-foreground">The person in the photo uses your avatar: <span className="font-bold capitalize text-foreground">{[avatar.skin, avatar.gender, avatar.hair && (avatar.hair === "no hair" ? "no hair" : `${avatar.hair} hair`), avatar.eyes && `${avatar.eyes} eyes`].filter(Boolean).join(", ")}</span>. <Link to="/profile" className="font-bold text-foreground underline">Change avatar</Link></p>
                   <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
                   <Button type="button" disabled={makingOutfit} onClick={() => void makeOutfitPhoto()} className={`${btn} h-auto w-full whitespace-normal bg-blue text-center text-primary-foreground sm:w-auto sm:whitespace-nowrap`}>
                     <Sparkles aria-hidden="true" />{makingOutfit ? "Creating your outfit photo…" : outfitPhotoFinal ? "Create another photo" : "Create outfit photo"}
                   </Button>
                   <p className="max-w-lg text-xs text-muted-foreground">AI creates a new fashion photo using your selected clothes as references, with a body shape roughly based on your saved measurements. Small details may vary.</p>
-                  <p className="w-full rounded-lg border-2 border-ink bg-sun px-3 py-2 text-xs font-bold text-ink"><span className="mr-2 rounded-full border-2 border-ink bg-card px-2 py-0.5 uppercase">Beta</span>Matching your body shape is in beta — the photo is only a rough guide, not an exact likeness.</p>
+                  <p className="w-full rounded-lg border border-line bg-sun px-3 py-2 text-xs font-bold text-ink"><span className="mr-2 rounded-full border border-line bg-card px-2 py-0.5 uppercase">Beta</span>Matching your body shape is in beta — the photo is only a rough guide, not an exact likeness.</p>
                   </div>
                 </div>
                 {(makingOutfit || outfitPhoto) && (
-                  <div className="mt-5 overflow-hidden rounded-lg border-2 border-ink bg-muted">
+                  <div className="mt-5 overflow-hidden rounded-lg border border-line bg-muted">
                     {outfitPhoto ? (
                       <img
                         src={outfitPhoto}
@@ -526,7 +526,7 @@ function WardrobePage() {
       </div>
 
       <Dialog open={!!error} onOpenChange={(open) => { if (!open) setError(null); }}>
-        <DialogContent className="max-w-sm rounded-2xl border-2 border-ink bg-card p-6 shadow-[var(--shadow-hard)] sm:max-w-sm">
+        <DialogContent className="max-w-sm rounded-2xl border border-line bg-card p-6 shadow-soft sm:max-w-sm">
           <DialogTitle className="pr-6 font-display text-2xl font-bold leading-snug">{error}</DialogTitle>
           <p className="mt-1 text-sm text-muted-foreground">Please try again later.</p>
           <Button type="button" onClick={() => setError(null)} className={`${btn} mt-4 h-auto w-full bg-brand text-primary-foreground`}>OK</Button>

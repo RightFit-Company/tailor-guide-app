@@ -1,38 +1,24 @@
 import type { ReactNode } from "react";
-import { Pressable, View, type ViewStyle } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { Text } from "@/components/ui/Text";
 import { tick } from "@/lib/haptics";
 import { innerRadius, radius } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-/** A surface with RightFit's ink edge and hard offset shadow (no blur), the same on every platform. */
+/** A quiet surface: white card with a hairline edge, the same on every platform. */
 export function Block({
   children,
   className,
-  shadow = 4,
   corner = radius.card,
 }: {
   children: ReactNode;
   className?: string;
-  shadow?: number;
   corner?: number;
 }) {
-  const shadowStyle: ViewStyle = {
-    position: "absolute",
-    left: shadow,
-    top: shadow,
-    right: 0,
-    bottom: 0,
-    borderRadius: corner,
-    pointerEvents: "none",
-  };
   return (
-    <View style={{ paddingRight: shadow, paddingBottom: shadow }}>
-      {shadow > 0 ? <View style={shadowStyle} className="bg-foreground" /> : null}
-      <View style={{ borderRadius: corner }} className={cn("border-2 border-foreground bg-card", className)}>
-        {children}
-      </View>
+    <View style={{ borderRadius: corner }} className={cn("border border-border bg-card", className)}>
+      {children}
     </View>
   );
 }
@@ -64,8 +50,8 @@ export function Chip({
         onPress();
       }}
       className={cn(
-        "min-h-[44px] min-w-[44px] items-center justify-center rounded-control border-2 border-foreground px-4 active:opacity-70",
-        selected ? "bg-foreground" : "bg-card",
+        "min-h-[44px] min-w-[44px] items-center justify-center rounded-control border border-border px-4 active:opacity-70",
+        selected ? "border-foreground bg-foreground" : "bg-card",
         className,
       )}
     >
@@ -91,7 +77,7 @@ export function Segmented<T extends string>({
     <View
       accessibilityRole="tablist"
       accessibilityLabel={accessibilityLabel}
-      className="flex-row gap-inline rounded-control border-2 border-foreground bg-secondary p-inline"
+      className="flex-row gap-inline rounded-control border border-border bg-secondary p-inline"
     >
       {options.map((o) => {
         const selected = o.value === value;
@@ -134,7 +120,7 @@ export function BigButton({
 }) {
   return (
     <View style={{ opacity: disabled ? 0.4 : 1 }}>
-      <Block shadow={disabled ? 0 : 4} corner={radius.control} className="border-0 bg-transparent">
+      <Block corner={radius.control} className="border-0 bg-transparent">
         <Pressable
           accessibilityRole="button"
           accessibilityState={{ disabled }}
@@ -142,7 +128,7 @@ export function BigButton({
           onPress={onPress}
           style={{ borderRadius: radius.control }}
           className={cn(
-            "min-h-[52px] items-center justify-center border-2 border-foreground px-margin active:opacity-80",
+            "min-h-[52px] items-center justify-center px-margin active:opacity-80",
             tone === "primary" ? "bg-primary" : "bg-foreground",
           )}
         >

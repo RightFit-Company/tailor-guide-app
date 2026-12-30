@@ -2,40 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RightFit "Playful Tailor": pattern-paper ground, ink edges. RGB channels; lib/theme.ts mirrors them as hex. */
+/* RightFit "Quiet Atelier": off-white ground, hairline edges. RGB channels; lib/theme.ts mirrors them as hex. */
 @layer base {
   :root {
-    --background: 255 246 236;
-    --foreground: 26 23 20;
+    --background: 246 245 242;
+    --foreground: 17 18 20;
     --card: 255 255 255;
-    --card-foreground: 26 23 20;
-    --primary: 255 90 60;
-    --primary-foreground: 26 23 20;
-    --secondary: 246 233 217;
-    --secondary-foreground: 26 23 20;
-    --muted: 246 233 217;
-    --muted-foreground: 104 95 87;
+    --card-foreground: 17 18 20;
+    --primary: 200 71 42;
+    --primary-foreground: 255 255 255;
+    --secondary: 236 235 231;
+    --secondary-foreground: 17 18 20;
+    --muted: 236 235 231;
+    --muted-foreground: 98 99 104;
     --destructive: 190 30 30;
     --destructive-foreground: 255 255 255;
-    --border: 26 23 20;
+    --border: 221 220 215;
     --input: 255 255 255;
   }
 
   .dark:root {
-    --background: 26 23 20;
-    --foreground: 255 246 236;
-    --card: 40 35 31;
-    --card-foreground: 255 246 236;
-    --primary: 255 90 60;
-    --primary-foreground: 26 23 20;
-    --secondary: 54 47 41;
-    --secondary-foreground: 255 246 236;
-    --muted: 54 47 41;
-    --muted-foreground: 190 180 169;
+    --background: 17 18 20;
+    --foreground: 246 245 242;
+    --card: 28 29 32;
+    --card-foreground: 246 245 242;
+    --primary: 217 88 58;
+    --primary-foreground: 255 255 255;
+    --secondary: 40 41 45;
+    --secondary-foreground: 246 245 242;
+    --muted: 40 41 45;
+    --muted-foreground: 168 169 174;
     --destructive: 255 112 98;
-    --destructive-foreground: 26 23 20;
-    --border: 255 246 236;
-    --input: 40 35 31;
+    --destructive-foreground: 17 18 20;
+    --border: 58 59 63;
+    --input: 28 29 32;
   }
 }
 

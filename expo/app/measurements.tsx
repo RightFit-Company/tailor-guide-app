@@ -20,7 +20,7 @@ const FIELDS: { key: FieldKey; label: string; hint: string }[] = [
 
 function UnitToggle({ label, unit, onChange }: { label: string; unit: Unit; onChange: (u: Unit) => void }) {
   return (
-    <View className="flex-row rounded-full border-2 border-foreground bg-secondary">
+    <View className="flex-row rounded-full border border-border bg-secondary">
       {(["cm", "in"] as const).map((u) => (
         <Pressable
           key={u}
@@ -60,7 +60,7 @@ function MeasureField({ fieldKey, label, hint }: { fieldKey: FieldKey; label: st
           accessibilityLabel={label}
           maxLength={6}
           style={{ borderRadius: radius.control }}
-          className="min-h-[52px] flex-1 border-2 border-foreground bg-input px-inset font-display text-[22px] text-foreground"
+          className="min-h-[52px] flex-1 border border-border bg-input px-inset font-display text-[22px] text-foreground"
         />
         <UnitToggle label={label} unit={field.unit} onChange={(unit) => setField(fieldKey, { unit })} />
       </View>

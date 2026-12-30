@@ -1,8 +1,8 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
-import { Fredoka_600SemiBold, Fredoka_700Bold } from "@expo-google-fonts/fredoka";
-import { Poppins_400Regular, Poppins_500Medium, Poppins_600SemiBold } from "@expo-google-fonts/poppins";
+import { InterTight_600SemiBold, InterTight_700Bold } from "@expo-google-fonts/inter-tight";
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from "@expo-google-fonts/inter";
 import Constants from "expo-constants";
 import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
@@ -63,11 +63,11 @@ export default function RootLayout() {
   const entranceReady = useEntranceReady();
   const c = useThemeColors();
   const [fontsLoaded, fontError] = useFonts({
-    Fredoka_600SemiBold,
-    Fredoka_700Bold,
-    Poppins_400Regular,
-    Poppins_500Medium,
-    Poppins_600SemiBold,
+    InterTight_600SemiBold,
+    InterTight_700Bold,
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
   });
 
   useLayoutEffect(() => {
@@ -104,8 +104,8 @@ export default function RootLayout() {
                         headerShown: true,
                         headerShadowVisible: false,
                         headerTintColor: c.foreground,
-                        headerTitleStyle: { fontFamily: "Fredoka_700Bold", color: c.foreground },
-                        headerLargeTitleStyle: { fontFamily: "Fredoka_700Bold", color: c.foreground },
+                        headerTitleStyle: { fontFamily: "InterTight_700Bold", color: c.foreground },
+                        headerLargeTitleStyle: { fontFamily: "InterTight_700Bold", color: c.foreground },
                         headerStyle: Platform.OS === "web" ? { backgroundColor: c.background } : undefined,
                         contentStyle: { backgroundColor: c.background },
                         headerBackButtonDisplayMode: "minimal",

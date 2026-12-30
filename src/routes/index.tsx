@@ -35,7 +35,7 @@ const FIT_CARDS = [
   {
     chip: "Baggy",
     chipClass: "bg-brand text-white",
-    shadow: "shadow-[5px_5px_0_0_var(--brand)]",
+    shadow: "shadow-soft",
     title: "Roomy & relaxed",
     text: "The garment runs well over your measurements. Laid-back, airflow, zero tension.",
     gap: "Lots of extra room",
@@ -43,7 +43,7 @@ const FIT_CARDS = [
   {
     chip: "Slim",
     chipClass: "bg-blue text-white",
-    shadow: "shadow-[5px_5px_0_0_var(--blue)]",
+    shadow: "shadow-soft",
     title: "Close & tailored",
     text: "It hugs your frame with a little spare fabric. Contoured, but still comfortable.",
     gap: "A little spare room",
@@ -51,7 +51,7 @@ const FIT_CARDS = [
   {
     chip: "Small",
     chipClass: "bg-sun text-ink",
-    shadow: "shadow-[5px_5px_0_0_var(--sun)]",
+    shadow: "shadow-soft",
     title: "Tight & snug",
     text: "It runs under your measurements. Fitted — and worth checking the seams before you commit.",
     gap: "Under your size",
@@ -59,7 +59,7 @@ const FIT_CARDS = [
   {
     chip: "Just right",
     chipClass: "bg-mint text-white",
-    shadow: "shadow-[5px_5px_0_0_var(--mint)]",
+    shadow: "shadow-soft",
     title: "Perfectly dialed",
     text: "A comfortable window of ease over your body. Confident, effortless, no regrets.",
     gap: "The sweet spot",
@@ -98,7 +98,7 @@ function Index() {
       {/* Nav */}
       <nav className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 px-3 py-4 sm:flex sm:items-center sm:gap-3 sm:px-6 sm:py-6">
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-          <div className="grid size-10 shrink-0 place-items-center rounded-xl border-2 border-ink bg-brand font-display text-xl font-bold text-white shadow-hard-xs sm:size-11 sm:rounded-2xl sm:text-2xl sm:shadow-hard-sm">
+          <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-brand font-display text-xl font-bold text-white shadow-soft-xs sm:size-11 sm:rounded-2xl sm:text-2xl sm:shadow-soft-sm">
             R
           </div>
           <span className="truncate font-display text-xl font-bold sm:text-2xl">RightFit</span>
@@ -116,7 +116,7 @@ function Index() {
         </div>
         <Link
           to="/wardrobe"
-          className="shrink-0 rounded-xl border-2 border-ink bg-sun px-3 py-2.5 font-display text-sm font-semibold text-ink shadow-hard-xs transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:ml-auto sm:mr-3 sm:rounded-2xl sm:px-4 sm:py-3 sm:shadow-hard-sm md:ml-0"
+          className="shrink-0 rounded-xl border border-line bg-white px-3 py-2.5 font-display text-sm font-semibold text-ink shadow-soft-xs transition-all sm:ml-auto sm:mr-3 sm:rounded-2xl sm:px-4 sm:py-3 sm:shadow-soft-sm md:ml-0"
         >
           My Wardrobe
         </Link>
@@ -125,21 +125,21 @@ function Index() {
             to="/profile"
             aria-label="My profile"
             title={`Signed in as ${user.email ?? "you"}`}
-            className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-ink bg-mint font-display text-base font-bold shadow-hard-xs transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:size-12 sm:shadow-hard-sm"
+            className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-mint font-display text-base font-bold shadow-soft-xs transition-all sm:size-12 sm:shadow-soft-sm"
           >
             {photoUrl ? <img src={photoUrl} alt="" className="h-full w-full object-cover" /> : (user.email?.[0] ?? "R").toUpperCase()}
           </Link>
         ) : (
           <Link
             to="/wardrobe"
-            className="shrink-0 rounded-xl border-2 border-ink bg-ink px-3 py-2.5 font-display text-sm font-semibold text-white shadow-hard-xs transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:rounded-2xl sm:px-4 sm:py-3 sm:shadow-hard-sm"
+            className="shrink-0 rounded-xl border border-line bg-ink px-3 py-2.5 font-display text-sm font-semibold text-white shadow-soft-xs transition-all sm:rounded-2xl sm:px-4 sm:py-3 sm:shadow-soft-sm"
           >
             Sign in
           </Link>
         )}
         <a
           href="#check"
-          className="hidden rounded-2xl border-2 border-ink bg-ink px-4 py-3 font-display text-sm font-semibold text-white shadow-hard-sm transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:block sm:pl-5 sm:pr-4"
+          className="hidden rounded-2xl border border-line bg-ink px-4 py-3 font-display text-sm font-semibold text-white shadow-soft-sm transition-all sm:block sm:pl-5 sm:pr-4"
         >
           Start measuring
         </a>
@@ -147,17 +147,9 @@ function Index() {
 
       {/* Hero */}
       <header className="relative overflow-hidden">
-        <div
-          className="absolute -right-16 -top-24 size-80 rounded-full bg-sun animate-bob"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute -left-24 top-40 size-64 rounded-full bg-mint/40 animate-bob-slow"
-          aria-hidden="true"
-        />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:gap-14 sm:px-6 sm:pb-20 sm:pt-14 lg:grid-cols-2">
           <div>
-            <span className="inline-block -rotate-2 rounded-full border-2 border-ink bg-blue px-4 py-2 font-display text-sm font-semibold text-white shadow-hard-xs">
+            <span className="inline-block rounded-full border border-line bg-white px-4 py-2 font-display text-sm font-semibold text-ink">
               Fit, decoded
             </span>
             <h1 className="mt-6 font-display text-5xl font-bold leading-[0.95] sm:mt-7 sm:text-6xl lg:text-[5.5rem]">
@@ -172,13 +164,13 @@ function Index() {
             <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:flex sm:flex-wrap sm:gap-4">
               <a
                 href="#check"
-                className="rounded-full border-2 border-ink bg-brand px-4 py-3 text-center font-display text-base font-bold text-white shadow-hard-sm transition-all hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-hard-xs sm:px-8 sm:py-4 sm:text-lg sm:shadow-hard"
+                className="rounded-full border border-line bg-brand px-4 py-3 text-center font-display text-base font-bold text-white shadow-soft-sm transition-all hover:shadow-soft-xs sm:px-8 sm:py-4 sm:text-lg sm:shadow-soft"
               >
                 Check a fit
               </a>
               <a
                 href="#measure"
-                className="rounded-full border-2 border-ink bg-white px-4 py-3 text-center font-display text-base font-bold text-ink shadow-[3px_3px_0_0_var(--sun)] transition-all hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-[2px_2px_0_0_var(--sun)] sm:px-8 sm:py-4 sm:text-lg sm:shadow-[5px_5px_0_0_var(--sun)]"
+                className="rounded-full border border-line bg-white px-4 py-3 text-center font-display text-base font-bold text-ink shadow-soft-sm transition-all hover:shadow-soft-xs sm:px-8 sm:py-4 sm:text-lg sm:shadow-soft"
               >
                 Measure me
               </a>
@@ -192,7 +184,7 @@ function Index() {
                 ].map((a) => (
                   <div
                     key={a.l}
-                    className={`grid size-10 place-items-center rounded-full border-2 border-paper font-display text-xs font-bold ${a.cls}`}
+                    className={`grid size-10 place-items-center rounded-full border border-paper font-display text-xs font-bold ${a.cls}`}
                   >
                     {a.l}
                   </div>
@@ -206,7 +198,7 @@ function Index() {
 
           {/* Demo fit report */}
           <div className="relative">
-            <div className="rounded-3xl border-2 border-ink bg-white p-4 shadow-hard-sm sm:rotate-[1.5deg] sm:rounded-[2rem] sm:p-6 sm:shadow-hard-lg">
+            <div className="rounded-3xl border border-line bg-white p-4 shadow-soft-sm sm:rounded-3xl sm:p-6 sm:shadow-soft-lg">
               <div className="flex items-center justify-between pb-4">
                 <span className="font-display text-lg font-bold">Fit report</span>
                 <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold text-white">
@@ -214,20 +206,20 @@ function Index() {
                 </span>
               </div>
               <div className="flex gap-4">
-                <div className="flex-1 rounded-2xl border-2 border-ink bg-mint/25 p-4">
+                <div className="flex-1 rounded-2xl border border-line bg-mint/25 p-4">
                   <p className="text-xs font-bold text-ink/55">Your waist</p>
                   <p className="font-display text-3xl font-bold">
                     32<i className="text-base">in</i>
                   </p>
                 </div>
-                <div className="flex-1 rounded-2xl border-2 border-ink bg-sun/30 p-4">
+                <div className="flex-1 rounded-2xl border border-line bg-sun/30 p-4">
                   <p className="text-xs font-bold text-ink/55">Garment</p>
                   <p className="font-display text-3xl font-bold">
                     35<i className="text-base">in</i>
                   </p>
                 </div>
               </div>
-              <div className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-ink bg-brand/15 p-4">
+              <div className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-brand/15 p-4">
                 <span className="grid size-9 place-items-center rounded-xl bg-brand font-display font-bold text-white">
                   ✦
                 </span>
@@ -236,14 +228,14 @@ function Index() {
                   <p className="mt-1 text-sm font-medium text-ink/70">Flattering, everyday fit</p>
                 </div>
               </div>
-              <div className="mt-4 h-3 overflow-hidden rounded-full border-2 border-ink bg-white">
+              <div className="mt-4 h-3 overflow-hidden rounded-full border border-line bg-white">
                 <div className="h-full w-[91%] rounded-full bg-mint" />
               </div>
               <p className="mt-3 text-xs font-semibold text-ink/60">
                 Fit tightness · 91% · balanced
               </p>
             </div>
-            <span className="absolute -bottom-5 -left-4 -rotate-6 rounded-full border-2 border-ink bg-sun px-4 py-2 font-display text-sm font-bold text-ink shadow-hard-sm">
+            <span className="absolute -bottom-5 -left-4 rounded-full border border-line bg-white px-4 py-2 font-display text-sm font-bold text-ink shadow-soft-sm">
               3 easy steps
             </span>
           </div>
@@ -272,10 +264,10 @@ function Index() {
           {FIT_CARDS.map((card) => (
             <div
               key={card.chip}
-              className={`rounded-2xl border-2 border-ink bg-white p-5 transition-transform hover:-translate-y-1 sm:rounded-3xl sm:p-6 ${card.shadow}`}
+              className={`rounded-2xl border border-line bg-white p-5 transition-transform sm:rounded-3xl sm:p-6 ${card.shadow}`}
             >
               <span
-                className={`inline-block rounded-full border-2 border-ink px-3 py-1 font-display text-sm font-bold ${card.chipClass}`}
+                className={`inline-block rounded-full border border-line px-3 py-1 font-display text-sm font-bold ${card.chipClass}`}
               >
                 {card.chip}
               </span>
@@ -300,9 +292,9 @@ function Index() {
           {MEASURE_CARDS.map((card) => (
             <div
               key={card.n}
-              className="flex items-start gap-3 rounded-2xl border-2 border-ink bg-white p-4 shadow-hard-xs sm:gap-4 sm:rounded-3xl sm:p-6"
+              className="flex items-start gap-3 rounded-2xl border border-line bg-white p-4 shadow-soft-xs sm:gap-4 sm:rounded-3xl sm:p-6"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-2xl border-2 border-ink bg-sun font-display text-base font-bold">
+              <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-line bg-sun font-display text-base font-bold">
                 {card.n}
               </span>
               <div>
@@ -312,8 +304,8 @@ function Index() {
             </div>
           ))}
         </div>
-        <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-2xl border-2 border-ink bg-mint/20 p-4 shadow-hard-sm sm:flex sm:flex-wrap sm:items-center sm:gap-4 sm:rounded-3xl sm:p-6">
-          <span className="grid size-10 shrink-0 place-items-center rounded-2xl border-2 border-ink bg-mint font-display text-base font-bold">
+        <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-2xl border border-line bg-mint/20 p-4 shadow-soft-sm sm:flex sm:flex-wrap sm:items-center sm:gap-4 sm:rounded-3xl sm:p-6">
+          <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-line bg-mint font-display text-base font-bold">
             ✦
           </span>
           <p className="max-w-2xl text-sm font-medium leading-relaxed text-ink/80">
@@ -325,7 +317,7 @@ function Index() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t-2 border-ink bg-white/60">
+      <footer className="border-t-2 border-line bg-white/60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm font-semibold text-ink/60 sm:px-6">
           <span className="font-display text-base font-bold text-ink">RightFit</span>
           <span>Measured gently, worn happily.</span>

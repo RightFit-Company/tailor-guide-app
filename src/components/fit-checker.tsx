@@ -37,13 +37,13 @@ function BrandPicker({ value, onChange }: { value: string; onChange: (id: string
           role="combobox"
           aria-expanded={open}
           aria-label="Choose a brand"
-          className="flex min-h-12 w-full max-w-sm items-center justify-between rounded-xl border-2 border-ink bg-white px-4 py-2 font-display text-base font-bold text-ink shadow-hard-xs"
+          className="flex min-h-12 w-full max-w-sm items-center justify-between rounded-xl border border-line bg-white px-4 py-2 font-display text-base font-bold text-ink shadow-soft-xs"
         >
           {current?.name ?? "Choose a brand"}
           <ChevronsUpDown className="h-4 w-4 opacity-60" />
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-[var(--radix-popover-trigger-width)] border-2 border-ink p-0" align="start">
+      <PopoverContent className="w-[var(--radix-popover-trigger-width)] border border-line p-0" align="start">
         <Command>
           <CommandInput placeholder={`Search ${BRANDS.length} brands…`} />
           <CommandList className="max-h-72">
@@ -150,10 +150,10 @@ function NumberField({
   onUnitChange: (u: Unit) => void;
 }) {
   return (
-    <div className="rounded-xl border-2 border-ink bg-paper/60 p-3.5 sm:rounded-2xl sm:p-4">
+    <div className="rounded-xl border border-line bg-paper/60 p-3.5 sm:rounded-2xl sm:p-4">
       <div className="flex items-center justify-between gap-3">
         <label className="font-display text-lg font-semibold">{label}</label>
-        <div className="flex rounded-full border-2 border-ink bg-paper p-0.5">
+        <div className="flex rounded-full border border-line bg-paper p-0.5">
           {(["cm", "in"] as Unit[]).map((u) => (
             <button
               key={u}
@@ -178,7 +178,7 @@ function NumberField({
         placeholder="—"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-2 min-h-12 w-full rounded-xl border-2 border-ink bg-white px-3.5 py-2 font-display text-2xl font-semibold shadow-hard-xs outline-none placeholder:text-ink/25 focus:-translate-y-0.5 focus:shadow-hard-sm sm:rounded-2xl sm:px-4 sm:py-2.5"
+        className="mt-2 min-h-12 w-full rounded-xl border border-line bg-white px-3.5 py-2 font-display text-2xl font-semibold shadow-soft-xs outline-none placeholder:text-ink/25 focus:shadow-soft-sm sm:rounded-2xl sm:px-4 sm:py-2.5"
       />
       <p className="mt-2 text-xs font-medium leading-snug text-ink/60">{hint}</p>
     </div>
@@ -188,9 +188,9 @@ function NumberField({
 function StepChip({ index, label, state }: { index: number; label: string; state: "active" | "done" | "todo" }) {
   return (
     <span
-      className={`inline-flex min-w-0 items-center gap-1.5 rounded-full border-2 border-ink px-2 py-1 text-[11px] font-bold sm:gap-2 sm:px-3 sm:text-xs ${
+      className={`inline-flex min-w-0 items-center gap-1.5 rounded-full border border-line px-2 py-1 text-[11px] font-bold sm:gap-2 sm:px-3 sm:text-xs ${
         state === "active"
-          ? "bg-brand text-white shadow-hard-xs"
+          ? "bg-brand text-white shadow-soft-xs"
           : state === "done"
             ? "bg-mint text-ink"
             : "bg-white text-ink/50"
@@ -215,16 +215,16 @@ function ToggleGroup<T extends string>({
 }) {
   return (
     <div
-      className="grid gap-2 rounded-2xl border-2 border-ink bg-paper p-1"
+      className="grid gap-2 rounded-2xl border border-line bg-paper p-1"
       style={{ gridTemplateColumns: `repeat(${Math.min(options.length, 3)}, minmax(0, 1fr))` }}
     >
       {options.map((o) => (
         <button
           key={o.value}
           onClick={() => onChange(o.value)}
-          className={`rounded-xl border-2 border-transparent px-4 py-2.5 font-display text-base font-bold transition-all ${
+          className={`rounded-xl border border-transparent px-4 py-2.5 font-display text-base font-bold transition-all ${
             value === o.value
-              ? "border-ink bg-white text-ink shadow-hard-xs"
+              ? "border-line bg-white text-ink shadow-soft-xs"
               : "text-ink/50 hover:text-ink"
           }`}
         >
@@ -396,7 +396,7 @@ export default function FitChecker() {
   };
 
   return (
-    <div className="rounded-2xl border-2 border-ink bg-white p-4 shadow-hard-sm sm:rounded-[2rem] sm:p-8 sm:shadow-hard-lg">
+    <div className="rounded-2xl border border-line bg-white p-4 shadow-soft-sm sm:rounded-3xl sm:p-8 sm:shadow-soft-lg">
       {/* Step chips */}
       <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
         {STEPS.map((label, i) => {
@@ -443,7 +443,7 @@ export default function FitChecker() {
                       type="button"
                       aria-pressed={cup === c}
                       onClick={() => setCup(cup === c ? "" : c)}
-                      className={`min-h-10 min-w-0 rounded-xl border-2 border-ink px-2 py-1.5 font-display text-sm font-bold transition-all sm:min-w-10 sm:px-2.5 ${cup === c ? "bg-ink text-paper shadow-none" : "bg-white shadow-hard-xs hover:bg-sun/40"}`}
+                      className={`min-h-10 min-w-0 rounded-xl border border-line px-2 py-1.5 font-display text-sm font-bold transition-all sm:min-w-10 sm:px-2.5 ${cup === c ? "bg-ink text-paper shadow-none" : "bg-white shadow-soft-xs hover:bg-sun/40"}`}
                     >
                       {c}
                     </button>
@@ -472,7 +472,7 @@ export default function FitChecker() {
           </div>
 
           {/* Leg length — auto-estimated from height by default */}
-          <div className="mt-3 rounded-xl border-2 border-ink bg-paper/60 p-3.5 sm:rounded-2xl sm:p-4">
+          <div className="mt-3 rounded-xl border border-line bg-paper/60 p-3.5 sm:rounded-2xl sm:p-4">
             <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
               <div>
                 <p className="font-display text-lg font-semibold">Leg length (inside leg)</p>
@@ -480,7 +480,7 @@ export default function FitChecker() {
                   Crotch to ankle — used to check trouser length.
                 </p>
               </div>
-              <div className="grid grid-cols-2 rounded-xl border-2 border-ink bg-paper p-0.5 sm:flex sm:rounded-full">
+              <div className="grid grid-cols-2 rounded-xl border border-line bg-paper p-0.5 sm:flex sm:rounded-full">
                 {(
                   [
                     { value: "auto", label: "Auto from height" },
@@ -528,9 +528,9 @@ export default function FitChecker() {
                     placeholder="—"
                     value={body.leg.value}
                     onChange={(e) => setBody((b) => ({ ...b, leg: { ...b.leg, value: e.target.value } }))}
-                    className="w-full rounded-2xl border-2 border-ink bg-white px-4 py-2.5 font-display text-2xl font-semibold shadow-hard-xs outline-none placeholder:text-ink/25 focus:-translate-y-0.5 focus:shadow-hard-sm"
+                    className="w-full rounded-2xl border border-line bg-white px-4 py-2.5 font-display text-2xl font-semibold shadow-soft-xs outline-none placeholder:text-ink/25 focus:shadow-soft-sm"
                   />
-                  <div className="flex rounded-full border-2 border-ink bg-paper p-0.5">
+                  <div className="flex rounded-full border border-line bg-paper p-0.5">
                     {(["cm", "in"] as Unit[]).map((u) => (
                       <button
                         key={u}
@@ -559,14 +559,14 @@ export default function FitChecker() {
                 type="button"
                 disabled={saving}
                 onClick={() => void saveMeasurements()}
-                className="min-h-12 w-full rounded-xl border-2 border-ink bg-mint px-5 py-3 font-display text-base font-bold text-white shadow-hard-sm transition-all enabled:hover:translate-x-[2px] enabled:hover:translate-y-[2px] enabled:hover:shadow-hard-xs disabled:opacity-40 sm:w-auto sm:rounded-2xl sm:px-6"
+                className="min-h-12 w-full rounded-xl border border-line bg-mint px-5 py-3 font-display text-base font-bold text-white shadow-soft-sm transition-all enabled:hover:shadow-soft-xs disabled:opacity-40 sm:w-auto sm:rounded-2xl sm:px-6"
               >
                 {saving ? "Saving…" : "Save to my account"}
               </button>
             ) : (
               <Link
                 to="/wardrobe"
-                className="min-h-12 w-full rounded-xl border-2 border-ink bg-paper px-5 py-3 text-center font-display text-base font-bold text-ink shadow-hard-xs transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:w-auto sm:rounded-2xl sm:px-6"
+                className="min-h-12 w-full rounded-xl border border-line bg-paper px-5 py-3 text-center font-display text-base font-bold text-ink shadow-soft-xs transition-all sm:w-auto sm:rounded-2xl sm:px-6"
               >
                 Sign in to save
               </Link>
@@ -574,17 +574,17 @@ export default function FitChecker() {
             <button
               disabled={!bodyReady}
               onClick={() => setStep(2)}
-              className="min-h-12 w-full rounded-xl border-2 border-ink bg-brand px-5 py-3 font-display text-base font-bold text-white shadow-hard-sm transition-all enabled:hover:translate-x-[2px] enabled:hover:translate-y-[2px] enabled:hover:shadow-hard-xs disabled:opacity-40 sm:w-auto sm:rounded-2xl sm:px-6 sm:text-lg sm:shadow-hard"
+              className="min-h-12 w-full rounded-xl border border-line bg-brand px-5 py-3 font-display text-base font-bold text-white shadow-soft-sm transition-all enabled:hover:shadow-soft-xs disabled:opacity-40 sm:w-auto sm:rounded-2xl sm:px-6 sm:text-lg sm:shadow-soft"
             >
               Next: the garment →
             </button>
           </div>
-          <div className="mt-5 flex flex-col gap-3 rounded-2xl border-2 border-ink bg-sun p-4 shadow-hard-xs sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-line bg-sun p-4 shadow-soft-xs sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-display text-lg font-bold">See your measurements come to life</p>
               <p className="text-sm font-medium text-ink/65">Scan your clothes, build outfits, and create realistic photos of people wearing them.</p>
             </div>
-            <Link to="/wardrobe" className="shrink-0 rounded-2xl border-2 border-ink bg-white px-4 py-2.5 text-center font-display font-bold shadow-hard-xs transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none">
+            <Link to="/wardrobe" className="shrink-0 rounded-2xl border border-line bg-white px-4 py-2.5 text-center font-display font-bold shadow-soft-xs transition-all">
               Open My Wardrobe →
             </Link>
           </div>
@@ -670,9 +670,9 @@ export default function FitChecker() {
                 <button
                   key={s.label}
                   onClick={() => setSizeLabel(s.label)}
-                  className={`rounded-2xl border-2 border-ink px-4 py-2.5 font-display text-base font-bold transition-all ${
+                  className={`rounded-2xl border border-line px-4 py-2.5 font-display text-base font-bold transition-all ${
                     sizeLabel === s.label
-                      ? "bg-ink text-white shadow-hard-xs"
+                      ? "bg-ink text-white shadow-soft-xs"
                       : "bg-white text-ink/60 hover:text-ink"
                   }`}
                 >
@@ -688,7 +688,7 @@ export default function FitChecker() {
           ) : (
             <div className="mt-4">
               {recommendation.bestIndex >= 0 && (
-                <div className="rounded-2xl border-2 border-ink bg-mint/30 p-4 shadow-hard-xs">
+                <div className="rounded-2xl border border-line bg-mint/30 p-4 shadow-soft-xs">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-ink/55">
                     Your best {brand.name} size
                   </p>
@@ -714,12 +714,12 @@ export default function FitChecker() {
                         setSizeLabel(o.size.label);
                         setStep(3);
                       }}
-                      className={`rounded-2xl border-2 border-ink px-3 py-2 text-left transition-all hover:-translate-y-0.5 ${
-                        i === recommendation.bestIndex ? "bg-white shadow-hard-sm" : "bg-white"
+                      className={`rounded-2xl border border-line px-3 py-2 text-left transition-all ${
+                        i === recommendation.bestIndex ? "bg-white shadow-soft-sm" : "bg-white"
                       }`}
                     >
                       <span className="block font-display text-base font-bold">{o.size.label}</span>
-                      <span className={`mt-1 inline-block rounded-full border-2 border-ink px-2 text-[11px] font-bold ${m.chip}`}>
+                      <span className={`mt-1 inline-block rounded-full border border-line px-2 text-[11px] font-bold ${m.chip}`}>
                         {m.label}
                       </span>
                     </button>
@@ -733,7 +733,7 @@ export default function FitChecker() {
           <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
             <button
               onClick={() => setStep(1)}
-              className="min-h-12 w-full rounded-xl border-2 border-ink bg-white px-5 py-3 font-display font-bold shadow-hard-xs transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:w-auto sm:rounded-2xl"
+              className="min-h-12 w-full rounded-xl border border-line bg-white px-5 py-3 font-display font-bold shadow-soft-xs transition-all sm:w-auto sm:rounded-2xl"
             >
               ← Body
             </button>
@@ -749,7 +749,7 @@ export default function FitChecker() {
               <button
                 disabled={!garmentReady || hipsMissing}
                 onClick={() => setStep(3)}
-                className="min-h-12 w-full rounded-xl border-2 border-ink bg-brand px-6 py-3 font-display text-base font-bold text-white shadow-hard-sm transition-all enabled:hover:translate-x-[2px] enabled:hover:translate-y-[2px] enabled:hover:shadow-hard-xs disabled:opacity-40 sm:w-auto sm:rounded-2xl sm:text-lg sm:shadow-hard"
+                className="min-h-12 w-full rounded-xl border border-line bg-brand px-6 py-3 font-display text-base font-bold text-white shadow-soft-sm transition-all enabled:hover:shadow-soft-xs disabled:opacity-40 sm:w-auto sm:rounded-2xl sm:text-lg sm:shadow-soft"
               >
                 See my fit →
               </button>
@@ -766,7 +766,7 @@ export default function FitChecker() {
               Fit report
             </span>
             <span
-              className={`max-w-[13rem] truncate rounded-full border-2 border-ink px-2.5 py-1 text-[11px] font-bold capitalize sm:max-w-none sm:px-3 sm:text-xs ${meta.chip}`}
+              className={`max-w-[13rem] truncate rounded-full border border-line px-2.5 py-1 text-[11px] font-bold capitalize sm:max-w-none sm:px-3 sm:text-xs ${meta.chip}`}
             >
               {brand.name} · {gender} · {sizeLabel}
             </span>
@@ -784,9 +784,9 @@ export default function FitChecker() {
 
           {/* Fit meter */}
           <div className="mt-6">
-            <div className="relative h-3 rounded-full border-2 border-ink bg-paper">
+            <div className="relative h-3 rounded-full border border-line bg-paper">
               <div
-                className={`absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink ${meta.dot}`}
+                className={`absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-line ${meta.dot}`}
                 style={{ left: `${markerPos}%` }}
               />
             </div>
@@ -803,7 +803,7 @@ export default function FitChecker() {
               const rowUnit = ROW_UNITS[row.label] ?? "cm";
               const fill = Math.min(100, Math.max(3, (row.bodyCm / row.garmentCm) * 100));
               return (
-                <div key={row.label} className="rounded-2xl border-2 border-ink bg-paper/60 p-4">
+                <div key={row.label} className="rounded-2xl border border-line bg-paper/60 p-4">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-display text-base font-bold">{row.label}</span>
                     <span className="text-xs font-bold text-ink/60">
@@ -811,7 +811,7 @@ export default function FitChecker() {
                       {rowUnit}
                     </span>
                   </div>
-                  <div className="mt-2 h-3 overflow-hidden rounded-full border-2 border-ink bg-white">
+                  <div className="mt-2 h-3 overflow-hidden rounded-full border border-line bg-white">
                     <div
                       className={`h-full ${rowMeta.bar}`}
                       style={{ width: `${fill}%` }}
@@ -830,11 +830,11 @@ export default function FitChecker() {
 
           {/* Trouser length verdict */}
           {result.length && (
-            <div className="mt-3 rounded-2xl border-2 border-ink bg-paper/60 p-4">
+            <div className="mt-3 rounded-2xl border border-line bg-paper/60 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="font-display text-base font-bold">Length</span>
                 <span
-                  className={`rounded-full border-2 border-ink px-2.5 py-0.5 text-[11px] font-bold ${LENGTH_META[result.length.verdict].chip}`}
+                  className={`rounded-full border border-line px-2.5 py-0.5 text-[11px] font-bold ${LENGTH_META[result.length.verdict].chip}`}
                 >
                   {LENGTH_META[result.length.verdict].label}
                 </span>
@@ -855,12 +855,12 @@ export default function FitChecker() {
             {sizeLabel}. Brands vary season to season — when in doubt, try it on.
           </p>
 
-          <div className="mt-5 flex flex-col gap-3 rounded-2xl border-2 border-ink bg-sun p-4 shadow-hard-xs sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-line bg-sun p-4 shadow-soft-xs sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="font-display text-xl font-bold">Build the whole outfit</p>
               <p className="text-sm font-medium text-ink/65">Put scanned tops and trousers together, then create a realistic outfit photo.</p>
             </div>
-            <Link to="/wardrobe" className="shrink-0 rounded-2xl border-2 border-ink bg-white px-5 py-3 text-center font-display font-bold shadow-hard-xs transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none">
+            <Link to="/wardrobe" className="shrink-0 rounded-2xl border border-line bg-white px-5 py-3 text-center font-display font-bold shadow-soft-xs transition-all">
               Try My Wardrobe →
             </Link>
           </div>
@@ -868,13 +868,13 @@ export default function FitChecker() {
           <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
             <button
               onClick={() => setStep(1)}
-              className="min-h-12 w-full rounded-xl border-2 border-ink bg-white px-5 py-3 font-display font-bold shadow-hard-xs transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:w-auto sm:rounded-2xl"
+              className="min-h-12 w-full rounded-xl border border-line bg-white px-5 py-3 font-display font-bold shadow-soft-xs transition-all sm:w-auto sm:rounded-2xl"
             >
               ← Edit measurements
             </button>
             <button
               onClick={checkAnother}
-              className="min-h-12 w-full rounded-xl border-2 border-ink bg-ink px-5 py-3 font-display text-base font-bold text-white shadow-hard-sm transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:w-auto sm:rounded-2xl sm:px-6 sm:text-lg"
+              className="min-h-12 w-full rounded-xl border border-line bg-ink px-5 py-3 font-display text-base font-bold text-white shadow-soft-sm transition-all sm:w-auto sm:rounded-2xl sm:px-6 sm:text-lg"
             >
               Check another garment →
             </button>

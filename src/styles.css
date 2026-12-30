@@ -5,9 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system — "Playful Tailor"
- * Neo-brutalist: warm paper background, ink borders, hard offset shadows,
- * Fredoka display type over Poppins body text. All tokens live here.
+ * Design system — "Quiet Atelier"
+ * Sleek and calm: cool off-white ground, hairline borders, soft diffused
+ * shadows, Inter Tight display type over Inter body text. All tokens live here.
  */
 
 @theme inline {
@@ -38,47 +38,42 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Playful Tailor palette */
+  /* Palette */
   --color-brand: var(--brand);
   --color-blue: var(--blue);
   --color-sun: var(--sun);
   --color-mint: var(--mint);
   --color-ink: var(--ink);
   --color-paper: var(--paper);
+  --color-line: var(--line);
 
-  --font-display: "Fredoka", sans-serif;
-  --font-sans: "Poppins", sans-serif;
+  --font-display: "Inter Tight", "Inter", sans-serif;
+  --font-sans: "Inter", sans-serif;
 
-  /* Hard offset shadows */
-  --shadow-hard-xs: 2px 2px 0 0 var(--ink);
-  --shadow-hard-sm: 3px 3px 0 0 var(--ink);
-  --shadow-hard: 5px 5px 0 0 var(--ink);
-  --shadow-hard-lg: 8px 8px 0 0 var(--ink);
-
-  --animate-bob: bob 7s ease-in-out infinite;
-  --animate-bob-slow: bob 9s ease-in-out infinite;
-
-  @keyframes bob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
+  /* Soft diffused shadows */
+  --shadow-soft-xs: 0 1px 2px 0 color-mix(in srgb, var(--ink) 6%, transparent);
+  --shadow-soft-sm:
+    0 1px 2px 0 color-mix(in srgb, var(--ink) 6%, transparent),
+    0 2px 6px -1px color-mix(in srgb, var(--ink) 6%, transparent);
+  --shadow-soft:
+    0 1px 2px 0 color-mix(in srgb, var(--ink) 5%, transparent),
+    0 8px 24px -8px color-mix(in srgb, var(--ink) 12%, transparent);
+  --shadow-soft-lg:
+    0 2px 4px 0 color-mix(in srgb, var(--ink) 5%, transparent),
+    0 24px 48px -16px color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 0.75rem;
 
-  /* Playful Tailor palette */
-  --brand: #ff5a3c;
-  --blue: #2d46ff;
-  --sun: #ffc53d;
-  --mint: #21c9a8;
-  --ink: #1a1714;
-  --paper: #fff6ec;
+  /* Palette: one restrained accent, muted verdict colours */
+  --brand: #c8472a;
+  --blue: #3654c9;
+  --sun: #e8b84a;
+  --mint: #2a9478;
+  --ink: #111214;
+  --paper: #f6f5f2;
+  --line: color-mix(in srgb, var(--ink) 14%, transparent);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -88,20 +83,21 @@
   --popover-foreground: var(--ink);
   --primary: var(--brand);
   --primary-foreground: #ffffff;
-  --secondary: color-mix(in srgb, var(--sun) 30%, white);
+  --secondary: color-mix(in srgb, var(--ink) 5%, white);
   --secondary-foreground: var(--ink);
   --muted: color-mix(in srgb, var(--ink) 6%, white);
   --muted-foreground: color-mix(in srgb, var(--ink) 62%, transparent);
-  --accent: color-mix(in srgb, var(--brand) 14%, white);
+  --accent: color-mix(in srgb, var(--ink) 6%, white);
   --accent-foreground: var(--ink);
   --destructive: #e5484d;
   --destructive-foreground: #ffffff;
-  --border: var(--ink);
-  --input: var(--ink);
-  --ring: var(--brand);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--ink);
 }
 
 .dark {
+  --line: color-mix(in srgb, var(--paper) 18%, transparent);
   --background: #14110e;
   --foreground: var(--paper);
   --card: #221d18;
@@ -136,6 +132,13 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
   }
 
   ::selection {

@@ -68,10 +68,10 @@ export default function VerdictScreen() {
         </Text>
 
         <View className="mt-group" accessibilityLabel={`Fit meter, ${meta.label}`}>
-          <View className="h-[14px] justify-center rounded-full border-2 border-foreground bg-secondary">
+          <View className="h-[14px] justify-center rounded-full border border-border bg-secondary">
             <View
               style={{ position: "absolute", left: `${markerPos}%`, marginLeft: -11, width: 22, height: 22 }}
-              className={cn("rounded-full border-2 border-foreground", tone.bg)}
+              className={cn("rounded-full border border-border", tone.bg)}
             />
           </View>
           <View className="mt-stack flex-row justify-between">
@@ -90,17 +90,17 @@ export default function VerdictScreen() {
             const fill = Math.min(100, Math.max(3, (row.bodyCm / row.garmentCm) * 100));
             const rowTone = VERDICT_STYLE[row.verdict];
             return (
-              <Block key={row.key} shadow={0}>
+              <Block key={row.key}>
                 <View className="p-inset">
                   <View className="flex-row items-center justify-between">
                     <Text className="font-display text-[17px] leading-[22px]">{row.label}</Text>
-                    <View className={cn("rounded-full border-2 border-foreground px-stack", rowTone.bg)}>
+                    <View className={cn("rounded-full border border-border px-stack", rowTone.bg)}>
                       <Text className={cn("font-body-semi text-[13px] leading-[18px]", rowTone.text)}>
                         {VERDICT_META[row.verdict].label}
                       </Text>
                     </View>
                   </View>
-                  <View className="mt-item h-[14px] overflow-hidden rounded-full border-2 border-foreground bg-secondary">
+                  <View className="mt-item h-[14px] overflow-hidden rounded-full border border-border bg-secondary">
                     <View style={{ width: `${fill}%` }} className={cn("h-full", rowTone.bg)} />
                   </View>
                   <View className="mt-stack flex-row justify-between">
@@ -117,11 +117,11 @@ export default function VerdictScreen() {
           })}
 
           {result.length ? (
-            <Block shadow={0}>
+            <Block>
               <View className="p-inset">
                 <View className="flex-row items-center justify-between">
                   <Text className="font-display text-[17px] leading-[22px]">Length</Text>
-                  <View className={cn("rounded-full border-2 border-foreground px-stack", LENGTH_STYLE[result.length.verdict].bg)}>
+                  <View className={cn("rounded-full border border-border px-stack", LENGTH_STYLE[result.length.verdict].bg)}>
                     <Text className={cn("font-body-semi text-[13px] leading-[18px]", LENGTH_STYLE[result.length.verdict].text)}>
                       {LENGTH_META[result.length.verdict].label}
                     </Text>

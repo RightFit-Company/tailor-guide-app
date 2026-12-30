@@ -43,7 +43,7 @@ export default function BrandScreen() {
               accessibilityLabel="Search brands"
               autoCorrect={false}
               returnKeyType="search"
-              className="border-2 border-foreground font-body text-[17px]"
+              className="border border-border font-body text-[17px]"
             />
           </View>
         }
