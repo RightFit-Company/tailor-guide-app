@@ -11,7 +11,7 @@ import { streamImage } from "@/lib/stream-image";
 import { useAvatar } from "@/hooks/use-avatar";
 import { useServerFn } from "@tanstack/react-start";
 import { getStripeEnvironment, getUsageEnvironment } from "@/lib/stripe";
-import { createPortalSession } from "@/lib/payments.functions";
+import { changeWardrobePlan, createPortalSession } from "@/lib/payments.functions";
 import { WARDROBE_PLANS, getWardrobeLimits, type WardrobeAllowance, type WardrobePriceId } from "@/lib/wardrobe-plans";
 import { WardrobeCheckout } from "@/components/wardrobe-checkout";
 
@@ -152,7 +152,9 @@ function WardrobePage() {
   const [allowance, setAllowance] = useState<WardrobeAllowance | null>(null);
   const [checkoutPriceId, setCheckoutPriceId] = useState<WardrobePriceId | null>(null);
   const [portalBusy, setPortalBusy] = useState(false);
+  const [planChangeBusy, setPlanChangeBusy] = useState<WardrobePriceId | null>(null);
   const createPortal = useServerFn(createPortalSession);
+  const changePlan = useServerFn(changeWardrobePlan);
   const usageEnvironment = getUsageEnvironment();
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -445,6 +447,20 @@ function WardrobePage() {
     }
   }
 
+  async function changePlanTo(priceId: WardrobePriceId) {
+    setPlanChangeBusy(priceId);
+    setError(null);
+    try {
+      const result = await changePlan({ data: { priceId, environment: usageEnvironment } });
+      if ("error" in result) throw new Error(result.error);
+      await loadAllowance();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Plan change is currently unavailable");
+    } finally {
+      setPlanChangeBusy(null);
+    }
+  }
+
   function openCheckout(priceId: WardrobePriceId) {
     try {
       getStripeEnvironment();
@@ -487,13 +503,13 @@ function WardrobePage() {
               <Button type="button" variant="outline" disabled={!!stage || limitReached} aria-expanded={manualOpen} onClick={() => setManualOpen((open) => !open)} className={`${btn} h-auto w-full bg-card sm:w-auto`}>
                 <Pencil aria-hidden="true" />Add without a photo
               </Button>
-              <span className="text-center text-xs text-muted-foreground sm:text-left sm:text-sm">{items.length} item{items.length === 1 ? "" : "s"} · {Math.max(0, itemLimit - currentAllowance.itemsUsed)} of {itemLimit} items left · {Math.max(0, tryonLimit - currentAllowance.tryonsUsed)} of {tryonLimit} try-ons left</span>
+              <span className="text-center text-xs text-muted-foreground sm:text-left sm:text-sm">{items.length} item{items.length === 1 ? "" : "s"} · {Math.max(0, itemLimit - currentAllowance.itemsUsed)} of {itemLimit} items left · {Math.max(0, tryonLimit - currentAllowance.tryonsUsed)} of {tryonLimit} try-on{tryonLimit === 1 ? "" : "s"} left</span>
             </div>
             <section className={`${card} mt-4 p-4 sm:p-5`} aria-labelledby="wardrobe-plan-heading">
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
                 <div className="min-w-0">
                   <h2 id="wardrobe-plan-heading" className="font-display text-xl font-bold">Your wardrobe plan</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">{planLabel} · {itemLimit} items and {tryonLimit} try-ons a day</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{planLabel} · {itemLimit} items and {tryonLimit} try-on{tryonLimit === 1 ? "" : "s"} a day</p>
                 </div>
                 {currentAllowance.plan !== "free" && (
                   <Button type="button" variant="outline" disabled={portalBusy} onClick={() => void manageSubscription()} className={`${btn} h-auto bg-card text-xs sm:text-sm`}>
@@ -512,15 +528,19 @@ function WardrobePage() {
                       {currentAllowance.plan === plan.key && <span className="rounded-full border border-line bg-mint px-2.5 py-1 text-xs font-bold">Current</span>}
                     </div>
                     <p className="mt-3 text-sm">{plan.itemLimit} items and {plan.tryonLimit} try-ons a day</p>
-                    {currentAllowance.plan === "free" && (
+                    {currentAllowance.plan === "free" ? (
                       <Button type="button" onClick={() => openCheckout(plan.priceId)} className={`${btn} mt-3 h-auto w-full bg-ink text-background`}>
                         Choose {plan.name}
                       </Button>
-                    )}
+                    ) : currentAllowance.plan !== plan.key ? (
+                      <Button type="button" disabled={planChangeBusy !== null} onClick={() => void changePlanTo(plan.priceId)} className={`${btn} mt-3 h-auto w-full bg-ink text-background`}>
+                        {planChangeBusy === plan.priceId ? "Changing…" : `Change to ${plan.name}`}
+                      </Button>
+                    ) : null}
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-muted-foreground">Check a size and Find my size stay free. Cancel any time; your plan stays active until the paid month ends.</p>
+              <p className="mt-3 text-xs text-muted-foreground">Check a size and Find my size stay free. Plan changes start immediately; Stripe may charge or credit the difference. Cancel any time; your plan stays active until the paid month ends.</p>
             </section>
             {manualOpen && (
               <div className={`${card} mt-4 grid gap-3 p-4 sm:p-5`} aria-label="Add an item without a photo">

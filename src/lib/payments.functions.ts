@@ -109,3 +109,52 @@ export const createPortalSession = createServerFn({ method: 'POST' })
       return { error: getStripeErrorMessage(error) };
     }
   });
+
+
+const planChangeInput = z.object({
+  priceId: z.enum(['wardrobe_plus_monthly', 'wardrobe_pro_monthly']),
+  environment: z.enum(['sandbox', 'live']),
+});
+
+export const changeWardrobePlan = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { priceId: string; environment: StripeEnv }) => planChangeInput.parse(data))
+  .handler(async ({ data, context }): Promise<{ ok: true } | { error: string }> => {
+    const { data: sub, error: subError } = await context.supabase
+      .from('subscriptions')
+      .select('stripe_subscription_id, price_id')
+      .eq('user_id', context.userId)
+      .eq('environment', data.environment)
+      .in('status', ['active', 'trialing', 'past_due'])
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (subError || !sub) return { error: 'No active subscription found' };
+    if (sub.price_id === data.priceId) return { error: 'You are already on this plan' };
+
+    try {
+      const stripe = createStripeClient(data.environment);
+      const prices = await stripe.prices.list({ lookup_keys: [data.priceId] });
+      const price = prices.data[0];
+      if (!price) return { error: 'Price not found' };
+      const stripeSubscription = await stripe.subscriptions.retrieve(sub.stripe_subscription_id);
+      const item = stripeSubscription.items.data[0];
+      if (!item) return { error: 'Subscription item not found' };
+
+      await stripe.subscriptions.update(sub.stripe_subscription_id, {
+        items: [{ id: item.id, price: price.id }],
+        proration_behavior: 'always_invoice',
+      });
+
+      // Keep the allowance responsive while the Stripe webhook is in flight.
+      const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+      await supabaseAdmin
+        .from('subscriptions')
+        .update({ price_id: data.priceId, updated_at: new Date().toISOString() })
+        .eq('stripe_subscription_id', sub.stripe_subscription_id)
+        .eq('user_id', context.userId);
+      return { ok: true };
+    } catch (error) {
+      return { error: getStripeErrorMessage(error) };
+    }
+  });
