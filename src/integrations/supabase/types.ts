@@ -39,11 +39,83 @@ export type Database = {
         }
         Relationships: []
       }
+      subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean
+          created_at: string
+          current_period_end: string | null
+          current_period_start: string | null
+          environment: string
+          id: string
+          price_id: string
+          product_id: string
+          status: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          price_id: string
+          product_id: string
+          status?: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          price_id?: string
+          product_id?: string
+          status?: string
+          stripe_customer_id?: string
+          stripe_subscription_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      tryon_usage: {
+        Row: {
+          created_at: string
+          environment: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          environment?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          environment?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       wardrobe_items: {
         Row: {
           color: string
           created_at: string
           description: string
+          environment: string
           id: string
           image_path: string
           kind: string
@@ -54,6 +126,7 @@ export type Database = {
           color?: string
           created_at?: string
           description?: string
+          environment?: string
           id?: string
           image_path: string
           kind?: string
@@ -63,6 +136,7 @@ export type Database = {
           color?: string
           created_at?: string
           description?: string
+          environment?: string
           id?: string
           image_path?: string
           kind?: string
@@ -75,7 +149,24 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      consume_tryon: {
+        Args: { check_env: string; user_uuid: string }
+        Returns: undefined
+      }
+      wardrobe_allowance: {
+        Args: { check_env: string; user_uuid: string }
+        Returns: {
+          item_limit: number
+          items_used: number
+          plan: string
+          tryon_limit: number
+          tryons_used: number
+        }[]
+      }
+      wardrobe_subscription_plan: {
+        Args: { check_env: string; user_uuid: string }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

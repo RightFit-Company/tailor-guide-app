@@ -18,6 +18,7 @@ import { Route as ApiWardrobeCreateRouteImport } from './routes/api/wardrobe.cre
 import { Route as ApiWardrobeCutoutRouteImport } from './routes/api/wardrobe.cutout'
 import { Route as ApiWardrobeOutfitRouteImport } from './routes/api/wardrobe.outfit'
 import { Route as ApiWardrobePickRouteImport } from './routes/api/wardrobe.pick'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,12 @@ const ApiWardrobePickRoute = ApiWardrobePickRouteImport.update({
   path: '/api/wardrobe/pick',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/api/wardrobe/cutout': typeof ApiWardrobeCutoutRoute
   '/api/wardrobe/outfit': typeof ApiWardrobeOutfitRoute
   '/api/wardrobe/pick': typeof ApiWardrobePickRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +94,7 @@ export interface FileRoutesByTo {
   '/api/wardrobe/cutout': typeof ApiWardrobeCutoutRoute
   '/api/wardrobe/outfit': typeof ApiWardrobeOutfitRoute
   '/api/wardrobe/pick': typeof ApiWardrobePickRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +107,7 @@ export interface FileRoutesById {
   '/api/wardrobe/cutout': typeof ApiWardrobeCutoutRoute
   '/api/wardrobe/outfit': typeof ApiWardrobeOutfitRoute
   '/api/wardrobe/pick': typeof ApiWardrobePickRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/api/wardrobe/cutout'
     | '/api/wardrobe/outfit'
     | '/api/wardrobe/pick'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +133,7 @@ export interface FileRouteTypes {
     | '/api/wardrobe/cutout'
     | '/api/wardrobe/outfit'
     | '/api/wardrobe/pick'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -133,6 +145,7 @@ export interface FileRouteTypes {
     | '/api/wardrobe/cutout'
     | '/api/wardrobe/outfit'
     | '/api/wardrobe/pick'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +158,7 @@ export interface RootRouteChildren {
   ApiWardrobeCutoutRoute: typeof ApiWardrobeCutoutRoute
   ApiWardrobeOutfitRoute: typeof ApiWardrobeOutfitRoute
   ApiWardrobePickRoute: typeof ApiWardrobePickRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -212,6 +226,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWardrobePickRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -225,6 +246,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWardrobeCutoutRoute: ApiWardrobeCutoutRoute,
   ApiWardrobeOutfitRoute: ApiWardrobeOutfitRoute,
   ApiWardrobePickRoute: ApiWardrobePickRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -9,8 +9,13 @@ import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/use-auth";
 import { streamImage } from "@/lib/stream-image";
 import { useAvatar } from "@/hooks/use-avatar";
+import { useServerFn } from "@tanstack/react-start";
+import { getStripeEnvironment, getUsageEnvironment } from "@/lib/stripe";
+import { createPortalSession } from "@/lib/payments.functions";
+import { WARDROBE_PLANS, getWardrobeLimits, type WardrobeAllowance, type WardrobePriceId } from "@/lib/wardrobe-plans";
+import { WardrobeCheckout } from "@/components/wardrobe-checkout";
 
-const DAILY_LIMIT = 5;
+const DEFAULT_ALLOWANCE: WardrobeAllowance = { plan: "free", ...getWardrobeLimits("free"), itemsUsed: 0, tryonsUsed: 0 };
 export const Route = createFileRoute("/wardrobe")({
   ssr: false,
   head: () => ({
@@ -27,7 +32,7 @@ export const Route = createFileRoute("/wardrobe")({
 });
 
 import { KINDS, SLOTS, slotOf, toggleItem, type Kind, type Slot } from "@/lib/outfit-rules";
-type Item = { id: string; kind: Kind; description: string; color: string; image_path: string; url: string };
+type Item = { id: string; kind: Kind; description: string; color: string; image_path: string; created_at: string; url: string };
 const STYLES = [
   { value: "casual", label: "Casual" },
   { value: "smart casual", label: "Smart casual" },
@@ -144,6 +149,11 @@ function WardrobePage() {
   const [makingOutfit, setMakingOutfit] = useState(false);
   const { avatar } = useAvatar(user);
   const [error, setError] = useState<string | null>(null);
+  const [allowance, setAllowance] = useState<WardrobeAllowance | null>(null);
+  const [checkoutPriceId, setCheckoutPriceId] = useState<WardrobePriceId | null>(null);
+  const [portalBusy, setPortalBusy] = useState(false);
+  const createPortal = useServerFn(createPortalSession);
+  const usageEnvironment = getUsageEnvironment();
   const fileRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
@@ -156,18 +166,59 @@ function WardrobePage() {
     setItems(rows.map((r, i) => ({ ...r, kind: (KINDS as string[]).includes(r.kind) ? (r.kind as Kind) : "top", url: signed[i]?.signedUrl ?? "" })));
   }, []);
 
+  const loadAllowance = useCallback(async () => {
+    if (!user) {
+      setAllowance(null);
+      return;
+    }
+    const { data, error: allowanceError } = await supabase
+      .rpc("wardrobe_allowance", { user_uuid: user.id, check_env: usageEnvironment })
+      .maybeSingle();
+    if (allowanceError) {
+      console.error(allowanceError);
+      return;
+    }
+    if (!data) return;
+    const plan = data.plan === "plus" || data.plan === "pro" ? data.plan : "free";
+    setAllowance({
+      plan,
+      itemLimit: data.item_limit,
+      tryonLimit: data.tryon_limit,
+      itemsUsed: data.items_used,
+      tryonsUsed: data.tryons_used,
+    });
+  }, [user, usageEnvironment]);
+
   useEffect(() => {
-    if (user) void load();
-  }, [user, load]);
+    if (user) {
+      void load();
+      void loadAllowance();
+    } else {
+      setAllowance(null);
+    }
+  }, [user, load, loadAllowance]);
+
+  useEffect(() => {
+    if (!user || new URLSearchParams(window.location.search).get("checkout") !== "success") return;
+    void loadAllowance();
+    const timers = [1200, 3500].map((delay) => window.setTimeout(() => void loadAllowance(), delay));
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [user, loadAllowance]);
 
   const londonDay = (d: Date) => d.toLocaleDateString("en-GB", { timeZone: "Europe/London" });
   const today = londonDay(new Date());
-  const addedToday = items.filter((i) => { const c = (i as { created_at?: string }).created_at; return !!c && londonDay(new Date(c)) === today; }).length;
-  const limitReached = addedToday >= DAILY_LIMIT;
+  const addedToday = items.filter((i) => londonDay(new Date(i.created_at)) === today).length;
+  const currentAllowance = allowance ?? { ...DEFAULT_ALLOWANCE, itemsUsed: addedToday };
+  const itemLimit = currentAllowance.itemLimit;
+  const tryonLimit = currentAllowance.tryonLimit;
+  const limitReached = currentAllowance.itemsUsed >= itemLimit;
+  const tryonLimitReached = currentAllowance.tryonsUsed >= tryonLimit;
+  const currentPlan = WARDROBE_PLANS.find((plan) => plan.key === currentAllowance.plan);
+  const planLabel = currentPlan?.name ?? "Free";
 
   async function scan(file: File) {
     if (!session || !user) return;
-    if (limitReached) return setError(`You can add ${DAILY_LIMIT} items a day. Come back tomorrow to add more.`);
+    if (limitReached) return setError(`You can add ${itemLimit} items a day. Come back tomorrow to add more.`);
     setError(null);
     setPreview(null);
     try {
@@ -201,9 +252,10 @@ function WardrobePage() {
       const path = `${user.id}/${crypto.randomUUID()}.png`;
       const up = await supabase.storage.from("wardrobe").upload(path, blob, { contentType: "image/png" });
       if (up.error) throw up.error;
-      const ins = await supabase.from("wardrobe_items").insert({ ...info, image_path: path }).select().single();
+      const ins = await supabase.from("wardrobe_items").insert({ ...info, image_path: path, environment: usageEnvironment }).select().single();
       if (ins.error) throw ins.error;
       await load();
+      await loadAllowance();
       setSelection((cur) => toggleItem(cur, ins.data.id, info.kind, (otherId) => items.find((i) => i.id === otherId)?.kind));
       setOutfitPhoto(null);
     } catch (e) {
@@ -217,7 +269,7 @@ function WardrobePage() {
   async function addManual() {
     if (!session || !user) return;
     const description = manualDesc.trim();
-    if (limitReached) return setError(`You can add ${DAILY_LIMIT} items a day. Come back tomorrow to add more.`);
+    if (limitReached) return setError(`You can add ${itemLimit} items a day. Come back tomorrow to add more.`);
     if (description.length < 3) return setError("Describe the item, e.g. \"navy hoodie\"");
     setError(null);
     setPreview(null);
@@ -245,9 +297,10 @@ function WardrobePage() {
       const up = await supabase.storage.from("wardrobe").upload(path, blob, { contentType: "image/png" });
       if (up.error) throw up.error;
       const info = { kind: manualKind, description, color: manualColor };
-      const ins = await supabase.from("wardrobe_items").insert({ ...info, image_path: path }).select().single();
+      const ins = await supabase.from("wardrobe_items").insert({ ...info, image_path: path, environment: usageEnvironment }).select().single();
       if (ins.error) throw ins.error;
       await load();
+      await loadAllowance();
       setSelection((cur) => toggleItem(cur, ins.data.id, info.kind, (otherId) => items.find((i) => i.id === otherId)?.kind));
       setOutfitPhoto(null);
       setManualOpen(false);
@@ -301,7 +354,7 @@ function WardrobePage() {
   }
 
   async function surpriseMe() {
-    if (!session || !style || items.length === 0) return;
+    if (!session || !style || items.length === 0 || tryonLimitReached) return;
     setError(null);
     setPicking(true);
     try {
@@ -331,6 +384,10 @@ function WardrobePage() {
 
   async function makeOutfitPhoto(selected: Item[] = chosen) {
     if (!session || selected.length === 0) return;
+    if (tryonLimitReached) {
+      setError(`You've used your ${tryonLimit} try-on photo${tryonLimit === 1 ? "" : "s"} for today. Upgrade for more or come back tomorrow.`);
+      return;
+    }
     setError(null);
     setOutfitPhoto(null);
     setOutfitPhotoFinal(false);
@@ -345,6 +402,7 @@ function WardrobePage() {
         form.append("description", `${item.kind}: ${item.description}`);
       }
       form.set("presentation", avatar.gender);
+      form.set("environment", usageEnvironment);
       if (avatar.hair) form.set("hairColor", avatar.hair);
       if (avatar.skin) form.set("skin", avatar.skin);
       if (avatar.eyes) form.set("eyes", avatar.eyes);
@@ -360,11 +418,42 @@ function WardrobePage() {
         undefined,
         { Authorization: `Bearer ${session.access_token}` },
       );
-    } catch {
-      setError("Try on is currently unavailable");
+      await loadAllowance();
+    } catch (e) {
+      const message = e instanceof Error ? e.message : "";
+      const limitMessage = message.match(/You have used all .+/)?.[0];
+      setError(limitMessage ?? "Try on is currently unavailable");
+      await loadAllowance();
     } finally {
       setMakingOutfit(false);
     }
+  }
+
+  async function manageSubscription() {
+    setPortalBusy(true);
+    setError(null);
+    try {
+      const result = await createPortal({
+        data: { environment: usageEnvironment, returnUrl: `${window.location.origin}/wardrobe` },
+      });
+      if ("error" in result) throw new Error(result.error);
+      window.open(result.url, "_blank");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Subscription management is currently unavailable");
+    } finally {
+      setPortalBusy(false);
+    }
+  }
+
+  function openCheckout(priceId: WardrobePriceId) {
+    try {
+      getStripeEnvironment();
+    } catch {
+      setError("Payments are not configured yet");
+      return;
+    }
+    setError(null);
+    setCheckoutPriceId(priceId);
   }
 
   return (
@@ -398,8 +487,41 @@ function WardrobePage() {
               <Button type="button" variant="outline" disabled={!!stage || limitReached} aria-expanded={manualOpen} onClick={() => setManualOpen((open) => !open)} className={`${btn} h-auto w-full bg-card sm:w-auto`}>
                 <Pencil aria-hidden="true" />Add without a photo
               </Button>
-              <span className="text-center text-sm text-muted-foreground sm:text-left">{items.length} item{items.length === 1 ? "" : "s"} · {Math.max(0, DAILY_LIMIT - addedToday)} of {DAILY_LIMIT} adds left today</span>
+              <span className="text-center text-xs text-muted-foreground sm:text-left sm:text-sm">{items.length} item{items.length === 1 ? "" : "s"} · {Math.max(0, itemLimit - currentAllowance.itemsUsed)} of {itemLimit} items left · {Math.max(0, tryonLimit - currentAllowance.tryonsUsed)} of {tryonLimit} try-ons left</span>
             </div>
+            <section className={`${card} mt-4 p-4 sm:p-5`} aria-labelledby="wardrobe-plan-heading">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                <div className="min-w-0">
+                  <h2 id="wardrobe-plan-heading" className="font-display text-xl font-bold">Your wardrobe plan</h2>
+                  <p className="mt-1 text-sm text-muted-foreground">{planLabel} · {itemLimit} items and {tryonLimit} try-ons a day</p>
+                </div>
+                {currentAllowance.plan !== "free" && (
+                  <Button type="button" variant="outline" disabled={portalBusy} onClick={() => void manageSubscription()} className={`${btn} h-auto bg-card text-xs sm:text-sm`}>
+                    {portalBusy ? "Opening…" : "Manage subscription"}
+                  </Button>
+                )}
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {WARDROBE_PLANS.map((plan) => (
+                  <div key={plan.key} className="rounded-xl border border-line bg-background p-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <h3 className="font-display text-lg font-bold">{plan.name}</h3>
+                        <p className="text-sm text-muted-foreground">{plan.price} a month</p>
+                      </div>
+                      {currentAllowance.plan === plan.key && <span className="rounded-full border border-line bg-mint px-2.5 py-1 text-xs font-bold">Current</span>}
+                    </div>
+                    <p className="mt-3 text-sm">{plan.itemLimit} items and {plan.tryonLimit} try-ons a day</p>
+                    {currentAllowance.plan === "free" && (
+                      <Button type="button" onClick={() => openCheckout(plan.priceId)} className={`${btn} mt-3 h-auto w-full bg-ink text-background`}>
+                        Choose {plan.name}
+                      </Button>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">Check a size and Find my size stay free. Cancel any time; your plan stays active until the paid month ends.</p>
+            </section>
             {manualOpen && (
               <div className={`${card} mt-4 grid gap-3 p-4 sm:p-5`} aria-label="Add an item without a photo">
                 <p className="text-sm text-muted-foreground">Describe the item and the AI will draw it, then save it to your catalog like a scanned item.</p>
@@ -465,8 +587,8 @@ function WardrobePage() {
                     </Button>
                   ))}
                 </div>
-                <Button type="button" disabled={!style || picking || makingOutfit} onClick={() => void surpriseMe()} className={`${btn} mt-3 h-auto w-full bg-brand text-primary-foreground sm:w-auto`}>
-                  <Sparkles aria-hidden="true" />{picking ? "Picking your outfit…" : makingOutfit ? "Creating your photo…" : style ? "Put an outfit together" : "Choose a style first"}
+                <Button type="button" disabled={!style || picking || makingOutfit || tryonLimitReached} onClick={() => void surpriseMe()} className={`${btn} mt-3 h-auto w-full bg-brand text-primary-foreground sm:w-auto`}>
+                  <Sparkles aria-hidden="true" />{picking ? "Picking your outfit…" : makingOutfit ? "Creating your photo…" : tryonLimitReached ? "Try-on limit reached" : style ? "Put an outfit together" : "Choose a style first"}
                 </Button>
               </section>
             )}
@@ -495,8 +617,8 @@ function WardrobePage() {
                  <div className="mt-5 grid gap-3 border-t-2 border-line pt-5">
                   <p className="text-sm text-muted-foreground">The person in the photo uses your avatar: <span className="font-bold capitalize text-foreground">{[avatar.skin, avatar.gender, avatar.hair && (avatar.hair === "no hair" ? "no hair" : `${avatar.hair} hair`), avatar.eyes && `${avatar.eyes} eyes`].filter(Boolean).join(", ")}</span>. <Link to="/profile" className="font-bold text-foreground underline">Change avatar</Link></p>
                   <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
-                  <Button type="button" disabled={makingOutfit} onClick={() => void makeOutfitPhoto()} className={`${btn} h-auto w-full whitespace-normal bg-blue text-center text-primary-foreground sm:w-auto sm:whitespace-nowrap`}>
-                    <Sparkles aria-hidden="true" />{makingOutfit ? "Creating your outfit photo…" : outfitPhotoFinal ? "Create another photo" : "Create outfit photo"}
+                  <Button type="button" disabled={makingOutfit || tryonLimitReached} onClick={() => void makeOutfitPhoto()} className={`${btn} h-auto w-full whitespace-normal bg-blue text-center text-primary-foreground sm:w-auto sm:whitespace-nowrap`}>
+                    <Sparkles aria-hidden="true" />{makingOutfit ? "Creating your outfit photo…" : tryonLimitReached ? "Try-on limit reached" : outfitPhotoFinal ? "Create another photo" : "Create outfit photo"}
                   </Button>
                   <p className="max-w-lg text-xs text-muted-foreground">AI creates a new fashion photo using your selected clothes as references, with a body shape roughly based on your saved measurements. Small details may vary.</p>
                   <p className="w-full rounded-lg border border-line bg-sun px-3 py-2 text-xs font-bold text-ink"><span className="mr-2 rounded-full border border-line bg-card px-2 py-0.5 uppercase">Beta</span>Matching your body shape is in beta — the photo is only a rough guide, not an exact likeness.</p>
@@ -524,6 +646,14 @@ function WardrobePage() {
           </>
         )}
       </div>
+
+      <Dialog open={!!checkoutPriceId} onOpenChange={(open) => { if (!open) setCheckoutPriceId(null); }}>
+        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto rounded-2xl border border-line bg-card p-4 shadow-soft sm:p-6">
+          <DialogTitle className="pr-6 font-display text-2xl font-bold">Upgrade your wardrobe</DialogTitle>
+          <p className="text-sm text-muted-foreground">Your new daily allowances start as soon as your payment is confirmed.</p>
+          {checkoutPriceId && <WardrobeCheckout key={checkoutPriceId} priceId={checkoutPriceId} />}
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={!!error} onOpenChange={(open) => { if (!open) setError(null); }}>
         <DialogContent className="max-w-sm rounded-2xl border border-line bg-card p-6 shadow-soft sm:max-w-sm">

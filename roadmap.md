@@ -13,6 +13,13 @@
 ## Phone app (iOS and Android)
 - [x] Phone app with measurements, Check a size and Find my size (works without an account).
 - [ ] Sign-in on the phone with the same RightFit accounts, and measurements syncing to the account.
-- [ ] My Wardrobe on the phone: scan with the camera, add without a photo, type filter, 5-a-day limit.
+- [ ] My Wardrobe on the phone: scan with the camera, add without a photo, type filter, plan-based daily limits.
 - [ ] AI try-on and Surprise me on the phone.
 - [ ] Profile on the phone: avatar, profile picture, delete account.
+
+## Wardrobe paid plans
+- [x] Create Plus (£3.99/month) and Pro (£4.99/month) products in the test payment environment.
+- [ ] Add embedded checkout and subscription management to My Wardrobe.
+- [ ] Apply the approved purchase, cancellation and plan-change rules.
+- [ ] Replace the old 5-a-day limit with separate plan-based item and try-on allowances.
+- [ ] Test checkout and daily-limit enforcement.

@@ -7,11 +7,16 @@ export const Route = createFileRoute("/api/wardrobe/outfit")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        if (!(await verifyUser(request))) return new Response("Please sign in", { status: 401 });
+        const userId = await verifyUser(request);
+        if (!userId) return new Response("Please sign in", { status: 401 });
         const apiKey = process.env["LOVABLE_API_KEY"];
         if (!apiKey) return new Response("AI is not configured", { status: 500 });
 
         const incoming = await request.formData();
+        const environment = incoming.get("environment");
+        if (environment !== "sandbox" && environment !== "live") {
+          return new Response("Invalid payment environment", { status: 400 });
+        }
         const images = incoming.getAll("image[]").filter((value): value is File => value instanceof File);
         if (images.length < 1 || images.length > 9) {
           return new Response("Choose between 1 and 9 items", { status: 400 });
@@ -53,6 +58,13 @@ export const Route = createFileRoute("/api/wardrobe/outfit")({
         if (streaming) {
           form.set("stream", "true");
           form.set("partial_images", "1");
+        }
+
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { error: allowanceError } = await supabaseAdmin.rpc("consume_tryon", { user_uuid: userId, check_env: environment });
+        if (allowanceError) {
+          const isLimit = allowanceError.message.includes("try-on photos");
+          return new Response(isLimit ? allowanceError.message : "Try on is currently unavailable", { status: isLimit ? 429 : 500 });
         }
 
         const upstream = await fetch(`${GATEWAY}/v1/images/edits`, {
