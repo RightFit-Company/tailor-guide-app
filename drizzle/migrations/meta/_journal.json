@@ -36,6 +36,20 @@
       "when": 1798637053682,
       "tag": "0004_wardrobe_paid_plans",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798638296402,
+      "tag": "0005_subscription_cancel_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798638422005,
+      "tag": "0006_release_failed_tryons",
+      "breakpoints": true
     }
   ]
 }

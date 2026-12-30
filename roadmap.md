@@ -19,7 +19,7 @@
 
 ## Wardrobe paid plans
 - [x] Create Plus (£3.99/month) and Pro (£4.99/month) products in the test payment environment.
-- [ ] Add embedded checkout and subscription management to My Wardrobe.
-- [ ] Apply the approved purchase, cancellation and plan-change rules.
-- [ ] Replace the old 5-a-day limit with separate plan-based item and try-on allowances.
-- [ ] Test checkout and daily-limit enforcement.
+- [x] Add embedded checkout and subscription management to My Wardrobe.
+- [x] Apply the approved purchase, cancellation and plan-change rules.
+- [x] Replace the old 5-a-day limit with separate plan-based item and try-on allowances.
+- [x] Test checkout and daily-limit enforcement.

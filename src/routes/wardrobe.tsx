@@ -540,7 +540,7 @@ function WardrobePage() {
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-muted-foreground">Check a size and Find my size stay free. Plan changes start immediately; Stripe may charge or credit the difference. Cancel any time; your plan stays active until the paid month ends.</p>
+              <p className="mt-3 text-xs text-muted-foreground">Check a size and Find my size stay free. Prices include applicable tax. Plan changes start immediately; Stripe may charge or credit the difference. Cancel any time; your plan stays active until the paid month ends.</p>
             </section>
             {manualOpen && (
               <div className={`${card} mt-4 grid gap-3 p-4 sm:p-5`} aria-label="Add an item without a photo">

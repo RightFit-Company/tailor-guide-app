@@ -67,11 +67,20 @@ export const Route = createFileRoute("/api/wardrobe/outfit")({
           return new Response(isLimit ? allowanceError.message : "Try on is currently unavailable", { status: isLimit ? 429 : 500 });
         }
 
-        const upstream = await fetch(`${GATEWAY}/v1/images/edits`, {
-          method: "POST",
-          headers: { Authorization: `Bearer ${apiKey}` },
-          body: form,
-        });
+        let upstream: Response;
+        try {
+          upstream = await fetch(`${GATEWAY}/v1/images/edits`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${apiKey}` },
+            body: form,
+          });
+        } catch {
+          await supabaseAdmin.rpc("release_tryon", { user_uuid: userId, check_env: environment });
+          return new Response("Try on is currently unavailable", { status: 503 });
+        }
+        if (!upstream.ok) {
+          await supabaseAdmin.rpc("release_tryon", { user_uuid: userId, check_env: environment });
+        }
         return new Response(upstream.body, {
           status: upstream.status,
           headers: {

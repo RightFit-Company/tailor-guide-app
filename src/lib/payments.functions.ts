@@ -51,6 +51,24 @@ export const createWardrobeCheckout = createServerFn({ method: 'POST' })
   .inputValidator((data: { priceId: string; returnUrl: string; environment: StripeEnv }) => checkoutInput.parse(data))
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     try {
+      const { data: existing, error: existingError } = await context.supabase
+        .from('subscriptions')
+        .select('status, current_period_end, cancel_at')
+        .eq('user_id', context.userId)
+        .eq('environment', data.environment)
+        .in('status', ['active', 'trialing', 'past_due', 'canceled'])
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (existingError) return { error: 'Could not check your current plan' };
+      if (existing) {
+        const end = existing.cancel_at ?? existing.current_period_end;
+        const hasAccess = existing.status === 'canceled'
+          ? !!end && new Date(end) > new Date()
+          : !end || new Date(end) > new Date();
+        if (hasAccess) return { error: 'You already have an active wardrobe plan. Use Manage subscription to change it.' };
+      }
+
       const stripe = createStripeClient(data.environment);
       const { data: { user } } = await context.supabase.auth.getUser();
       const customerId = await resolveOrCreateCustomer(stripe, {

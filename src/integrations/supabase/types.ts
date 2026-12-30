@@ -41,6 +41,7 @@ export type Database = {
       }
       subscriptions: {
         Row: {
+          cancel_at: string | null
           cancel_at_period_end: boolean
           created_at: string
           current_period_end: string | null
@@ -57,6 +58,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          cancel_at?: string | null
           cancel_at_period_end?: boolean
           created_at?: string
           current_period_end?: string | null
@@ -72,6 +74,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          cancel_at?: string | null
           cancel_at_period_end?: boolean
           created_at?: string
           current_period_end?: string | null
@@ -150,6 +153,10 @@ export type Database = {
     }
     Functions: {
       consume_tryon: {
+        Args: { check_env: string; user_uuid: string }
+        Returns: undefined
+      }
+      release_tryon: {
         Args: { check_env: string; user_uuid: string }
         Returns: undefined
       }
